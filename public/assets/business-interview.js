@@ -9,7 +9,7 @@ const questions = {
 };
 const el = id => document.getElementById(id);
 const topic = el("discovery-topic");
-const notes = el("discovery-notes");
+
 const consent = el("discovery-consent");
 const file = el("discovery-audio");
 const status = el("discovery-status");
@@ -58,6 +58,7 @@ if (navigator.mediaDevices?.getUserMedia && globalThis.MediaRecorder && globalTh
   capturing = true; start.disabled = true;
   try {
    stream = await navigator.mediaDevices.getUserMedia({audio:true, video:false});
+   const recordedTopic = topic.value;
    recorder = new MediaRecorder(stream, {audioBitsPerSecond: 32000});
    const chunks = [];
    let failed = false;
@@ -69,7 +70,7 @@ if (navigator.mediaDevices?.getUserMedia && globalThis.MediaRecorder && globalTh
     if (failed || !chunks.length) return;
     clearClip();
     const extension = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
-    clip = new File(chunks, "business-discovery-"+topic.value+"."+extension, {type});
+    clip = new File(chunks, "business-discovery-"+recordedTopic+"."+extension, {type});
     url = URL.createObjectURL(clip); preview.src = url;
     preview.hidden = attach.hidden = remove.hidden = false;
     status.textContent = "Preview your answer. Choose Attach answer to send it with your inquiry.";
