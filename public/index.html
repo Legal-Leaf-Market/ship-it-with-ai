@@ -30,6 +30,7 @@
 <script src="/assets/ask-jake.js" defer></script>
 <script src="/assets/project-brief.js" type="module"></script>
 <script src="/assets/project-attachments.js" type="module"></script>
+<script src="/assets/business-interview.js" type="module"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://shipitwithai.heartofcolumbus.shop/#business","name":"Ship It With AI","url":"https://shipitwithai.heartofcolumbus.shop/","image":"https://shipitwithai.heartofcolumbus.shop/images/og.png","logo":"https://shipitwithai.heartofcolumbus.shop/favicon.svg","description":"Websites, marketing, small business ERP software and custom tools for small businesses in Columbus, Indiana, plus hands-on AI workshops and talks.","founder":{"@id":"https://shipitwithai.heartofcolumbus.shop/#jake"},"areaServed":[{"@type":"City","name":"Columbus","containedInPlace":{"@type":"State","name":"Indiana"}},{"@type":"AdministrativeArea","name":"Bartholomew County, Indiana"}],"knowsAbout":["Small business websites","Small business ERP","Booking and deposit workflows","Bank reconciliation","Sage Intacct","NetSuite","Social media marketing","AI assisted software development"]},{"@type":"Person","@id":"https://shipitwithai.heartofcolumbus.shop/#jake","name":"Jake Kennedy","jobTitle":"Builder and consultant","worksFor":{"@id":"https://shipitwithai.heartofcolumbus.shop/#business"},"homeLocation":{"@type":"City","name":"Columbus, Indiana"},"alumniOf":{"@type":"CollegeOrUniversity","name":"IUPUC (now IU Columbus)"},"url":"https://shipitwithai.heartofcolumbus.shop/"},{"@type":"WebSite","@id":"https://shipitwithai.heartofcolumbus.shop/#site","name":"Ship It With AI","url":"https://shipitwithai.heartofcolumbus.shop/","publisher":{"@id":"https://shipitwithai.heartofcolumbus.shop/#business"},"inLanguage":"en-US"}]}</script>
 </head>
 <body>
@@ -342,6 +343,36 @@
         <div class="field"><label for="project-file-1">First file</label><input id="project-file-1" type="file" name="project-file-1" aria-describedby="attachment-help attachment-size"></div>
         <div class="field"><label for="project-file-2">Second file</label><input id="project-file-2" type="file" name="project-file-2" aria-describedby="attachment-help attachment-size"></div>
         <div class="field"><label for="project-file-3">Third file</label><input id="project-file-3" type="file" name="project-file-3" aria-describedby="attachment-help attachment-size"></div>
+        <div class="brief-recorder" id="business-interview">
+          <h3>Tell me how your business works.</h3>
+          <p>Speak freely or write notes. Pick the questions that fit your business. You do not need to know accounting or technical terminology.</p>
+          <label for="discovery-topic">Interview topic</label>
+          <select id="discovery-topic">
+            <option value="operations">Industry and daily operations</option>
+            <option value="sales">Sales, customers and collections</option>
+            <option value="costs">Purchases, people and job costs</option>
+            <option value="books">Accounting and reporting</option>
+            <option value="controls">Approvals and exceptions</option>
+            <option value="systems">Systems and repetitive work</option>
+            <option value="goals">Goals and ideal workflow</option>
+          </select>
+          <div id="discovery-questions" aria-live="polite"></div>
+          <label for="discovery-notes">Your notes (optional)</label>
+          <textarea id="discovery-notes" name="discovery-notes" rows="5" maxlength="12000" placeholder="Tell me what happens in your own words."></textarea>
+          <p>Optional audio is recorded only after you press Record and grant microphone access. Preview or remove it before submitting. Jake will review your submission and may use AI-assisted tools to analyze it for your project. Do not include passwords, tax IDs, payment details, or identifiable customer records.</p>
+          <label><input type="checkbox" id="discovery-consent" name="discovery-consent" value="yes"> I agree to send my optional recording for project discovery and AI-assisted review.</label>
+          <div id="discovery-audio-controls" hidden>
+            <div class="recorder-actions">
+              <button type="button" id="discovery-start">Record my answer</button>
+              <button type="button" id="discovery-stop" hidden>Stop recording</button>
+              <button type="button" id="discovery-attach" hidden>Attach answer</button>
+              <button type="button" id="discovery-remove" hidden>Discard answer</button>
+            </div>
+            <audio id="discovery-preview" controls hidden></audio>
+            <p id="discovery-status" role="status"></p>
+          </div>
+          <div class="field"><label for="discovery-audio">Or attach an existing audio answer</label><input type="file" id="discovery-audio" name="discovery-audio" accept="audio/*"></div>
+        </div>
         <p id="attachment-size" role="status"></p>
         <input type="file" name="screen-recording" id="screen-recording" hidden tabindex="-1">
         <div id="screen-recorder" class="brief-recorder" hidden>
