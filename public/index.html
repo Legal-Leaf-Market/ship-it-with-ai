@@ -339,7 +339,7 @@
       <div class="field"><label for="message">Tell me what you have in mind <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="For a project, start with the task you’d like to make easier."></textarea></div>
       <details class="brief-attachments" id="brief-attachments">
         <summary>Have an example? Attach it or show me.</summary>
-        <p id="attachment-help">Add up to three files. Screenshots, spreadsheets, PDFs, videos and other formats are welcome. Up to 7 MB total, including a recording. Use sample or redacted files and leave out passwords, customer details, and payment data.</p>
+        <p id="attachment-help">Add up to three supporting files, plus optional interview audio and screen recording. Screenshots, spreadsheets, PDFs, videos and other formats are welcome. Up to 7 MB total across all attachments. Use sample or redacted files and leave out passwords, customer details, and payment data.</p>
         <div class="field"><label for="project-file-1">First file</label><input id="project-file-1" type="file" name="project-file-1" aria-describedby="attachment-help attachment-size"></div>
         <div class="field"><label for="project-file-2">Second file</label><input id="project-file-2" type="file" name="project-file-2" aria-describedby="attachment-help attachment-size"></div>
         <div class="field"><label for="project-file-3">Third file</label><input id="project-file-3" type="file" name="project-file-3" aria-describedby="attachment-help attachment-size"></div>
@@ -347,7 +347,7 @@
           <h3>Tell me how your business works.</h3>
           <p>Speak freely or write notes. Pick the questions that fit your business. You do not need to know accounting or technical terminology.</p>
           <label for="discovery-topic">Interview topic</label>
-          <select id="discovery-topic">
+          <select id="discovery-topic" name="discovery-topic">
             <option value="operations">Industry and daily operations</option>
             <option value="sales">Sales, customers and collections</option>
             <option value="costs">Purchases, people and job costs</option>
