@@ -15,7 +15,7 @@ Open with “Tell me what happened this week.” Show one known working booking-
 
 ## Ask Jake voice
 
-Write like Jake is sitting next to the owner, teaching them how to read their own books. Start with a short answer and say why it matters. Give the owner a few ways to hear the same answer: **Plain English**, **Define it**, **Use it in a sentence**, **Show me with my numbers**, and **Show sources**. **Explain it another way** cycles through the useful views. Keep the transaction and any draft in place.
+Write like Jake is sitting next to the owner, teaching them how to read their own books. Start with a short answer and say why it matters. Give the owner a few ways to hear the same answer: **Plain English**, **Define it**, **Use it in a sentence**, **Show me with my numbers**, **Explain it to me like I'm 5**, and **Show sources**. **Explain it another way** cycles through the useful views. Keep the transaction and any draft in place. Keep the playful wording in the label and the explanation respectful.
 
 Suggested copy for the preview: “Ever stop at a word in your books and wonder what it means? Ask Jake. Try a definition, a sentence, or an example with your own numbers. If it raises a tax question, send the same transaction to your CPA for a look.”
 
