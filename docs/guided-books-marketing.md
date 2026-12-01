@@ -12,3 +12,11 @@ The live Ship It With AI homepage led with Crossroads as an in-house booking exa
 ## Walkthrough
 
 Open with “Tell me what happened this week.” Show one known working booking-to-books path first. Rehearse voice, typed correction, split, and the standards exception in the intended environment before calling any of them live. Label sample screens or a narrated walkthrough whenever a feature is still a concept.
+
+## Ask Jake voice
+
+Write like Jake is sitting next to the owner, teaching them how to read their own books. Start with a short answer and say why it matters. Give the owner a few ways to hear the same answer: **Plain English**, **Define it**, **Use it in a sentence**, **Show me with my numbers**, and **Show sources**. **Explain it another way** cycles through the useful views. Keep the transaction and any draft in place.
+
+Suggested copy for the preview: “Ever stop at a word in your books and wonder what it means? Ask Jake. Try a definition, a sentence, or an example with your own numbers. If it raises a tax question, send the same transaction to your CPA for a look.”
+
+Describe the answer as an informed interpretation. Show which sources it relies on, what’s still unknown, and when a tax professional should weigh in. Use “For general information. Your CPA can advise on your return” on tax explanations. Use the same review list for all flagged items, with a tax filter for the reviewer. Keep this capability labeled as in development until verified.
