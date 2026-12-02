@@ -1,13 +1,13 @@
 :root {
   color-scheme: light;
-  --ink: #141413;
-  --ink-soft: #49433c;
+  --ink: #141c25;
+  --ink-soft: #3d4952;
   --paper: #f5eee1;
   --paper-2: #e7dbca;
   --orange: #ff7844;
   --rust: #a73512;
   --mist: #e1d6c6;
-  --line: #29251f;
+  --line: #283441;
   --wrap: 1240px;
   --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --mono: 'IBM Plex Mono', monospace;
@@ -52,7 +52,7 @@ section { padding-block: clamp(68px, 10vw, 138px); }
 .dark .lede { color: var(--mist); }
 
 
-header.top { position: relative; z-index: 2; color: var(--paper); background: #101010; border-bottom: 1px solid #ffffff35; }
+header.top { position: relative; z-index: 2; color: var(--paper); background: #101720; border-bottom: 1px solid #ffffff35; }
 header.top .wrap { min-height: 74px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .mark { display: inline-flex; align-items: center; gap: 11px; font: 700 1.15rem/1 var(--heading); text-transform: uppercase; letter-spacing: .09em; white-space: nowrap; text-decoration: none; }
 .mark i { flex: none; width: 12px; height: 12px; background: var(--orange); border: 1px solid #ffb67f; transform: rotate(-12deg); box-shadow: 2px 2px 0 #963b1a; }
@@ -87,7 +87,7 @@ header.top nav a.cta:hover { background: #ffa376; }
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #972e0e; background: #ffa376; }
-.btn.ghost { background: #141413b8; color: var(--paper); border-color: #d8cbbb7a; box-shadow: none; }
+.btn.ghost { background: #141c25b8; color: var(--paper); border-color: #d8cbbb7a; box-shadow: none; }
 .btn.ghost:hover { border-color: var(--paper); color: var(--orange); }
 .hero-art { position: relative; padding: 9px; border: 1px solid #bbb0a36b; background: linear-gradient(146deg, #564c41, #26221e 36%, #121110 65%); box-shadow: 11px 11px 0 #070707, 27px 33px 61px #000a; transform: rotate(-2deg); }
 .hero-art img { display: block; width: 100%; height: auto; aspect-ratio: 1.07; object-fit: cover; object-position: 55% 50%; filter: saturate(.85) contrast(1.09); }
