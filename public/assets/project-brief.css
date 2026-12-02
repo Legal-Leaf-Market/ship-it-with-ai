@@ -87,3 +87,13 @@
 @media (max-width: 760px) {
   .brief-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.project-dictation {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  margin-block: .45rem .75rem;
+}
+.project-dictation[hidden] { display: none; }
+.project-dictation button { min-height: 44px; cursor: pointer; }
+.project-dictation p { margin: 0; font-size: .85rem; }

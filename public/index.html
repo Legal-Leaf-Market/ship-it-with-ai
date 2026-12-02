@@ -29,6 +29,7 @@
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/ask-jake.js" defer></script>
 <script src="/assets/project-brief.js" type="module"></script>
+<script src="/assets/project-dictation.js" type="module"></script>
 <script src="/assets/project-attachments.js" type="module"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://shipitwithai.heartofcolumbus.shop/#business","name":"Ship It With AI","url":"https://shipitwithai.heartofcolumbus.shop/","image":"https://shipitwithai.heartofcolumbus.shop/images/og.png","logo":"https://shipitwithai.heartofcolumbus.shop/favicon.svg","description":"Websites, marketing, small business ERP software and custom tools for small businesses in Columbus, Indiana, plus hands-on AI workshops and talks.","founder":{"@id":"https://shipitwithai.heartofcolumbus.shop/#jake"},"areaServed":[{"@type":"City","name":"Columbus","containedInPlace":{"@type":"State","name":"Indiana"}},{"@type":"AdministrativeArea","name":"Bartholomew County, Indiana"}],"knowsAbout":["Small business websites","Small business ERP","Booking and deposit workflows","Bank reconciliation","Sage Intacct","NetSuite","Social media marketing","AI assisted software development"]},{"@type":"Person","@id":"https://shipitwithai.heartofcolumbus.shop/#jake","name":"Jake Kennedy","jobTitle":"Builder and consultant","worksFor":{"@id":"https://shipitwithai.heartofcolumbus.shop/#business"},"homeLocation":{"@type":"City","name":"Columbus, Indiana"},"alumniOf":{"@type":"CollegeOrUniversity","name":"IUPUC (now IU Columbus)"},"url":"https://shipitwithai.heartofcolumbus.shop/"},{"@type":"WebSite","@id":"https://shipitwithai.heartofcolumbus.shop/#site","name":"Ship It With AI","url":"https://shipitwithai.heartofcolumbus.shop/","publisher":{"@id":"https://shipitwithai.heartofcolumbus.shop/#business"},"inLanguage":"en-US"}]}</script>
 </head>
@@ -109,7 +110,7 @@
   <div class="wrap brief-layout">
     <div class="brief-intro">
       <h2 id="project-brief-title">What would you fix first?</h2>
-      <p>Answer a few questions about what happens today and what you’d like to change. You’ll get a project brief you can edit before sending it.</p>
+      <p>Type or talk through what happens today and what you’d like to change. You’ll get a project brief you can edit before sending it.</p>
       <a href="?session=consulting#book" data-pick="Consulting">Prefer to send a note?</a>
     </div>
     <form class="brief-card" id="brief-builder" hidden>
@@ -136,7 +137,12 @@
         <label for="brief-bottleneck">Where does it usually get stuck?</label>
         <select id="brief-bottleneck" name="bottleneck"></select>
         <label for="brief-example" id="brief-example-label">What happened last time?</label>
-        <textarea id="brief-example" name="example" rows="3" maxlength="800"></textarea>
+        <textarea id="brief-example" name="example" rows="4" maxlength="12000"></textarea>
+        <div class="project-dictation" data-dictation="brief-example" hidden>
+          <button class="brief-back" type="button" aria-controls="brief-example" aria-describedby="brief-example-speech-help">Start dictation</button>
+          <p id="brief-example-speech-help">Your browser may send audio to its speech service. Review the text before sending your inquiry.</p>
+          <p role="status"></p>
+        </div>
         <label for="brief-tools" id="brief-tools-label">What do you use today?</label>
         <input id="brief-tools" name="tools" type="text" maxlength="240">
         <label for="brief-frequency">How often does it come up?</label>
@@ -349,7 +355,13 @@
         <div class="field"><label for="size">Group size <span class="opt">(for workshops or talks)</span></label><input id="size" name="group-size" type="text" inputmode="numeric"></div>
         <div class="field"><label for="when">When <span class="opt">(dates or month)</span></label><input id="when" name="when" type="text"></div>
       </div>
-      <div class="field"><label for="message">Tell me what you have in mind <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="For a project, start with the task you’d like to make easier."></textarea></div>
+      <div class="field"><label for="message">Tell me what you have in mind <span class="opt">(optional)</span></label><textarea id="message" name="message" placeholder="For a project, start with the task you’d like to make easier."></textarea>
+        <div class="project-dictation" data-dictation="message" hidden>
+          <button class="brief-back" type="button" aria-controls="message" aria-describedby="message-speech-help">Start dictation</button>
+          <p id="message-speech-help">Your browser may send audio to its speech service. Review the text before sending your inquiry.</p>
+          <p role="status"></p>
+        </div>
+      </div>
       <details class="brief-attachments" id="brief-attachments">
         <summary>Have an example? Attach it or show me.</summary>
         <p id="attachment-help">Add up to three files. Screenshots, spreadsheets, PDFs, videos and other formats are welcome. Up to 7 MB total, including a recording. Use sample or redacted files and leave out passwords, customer details, and payment data.</p>
