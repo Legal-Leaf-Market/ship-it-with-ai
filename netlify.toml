@@ -25,3 +25,8 @@
   for = "/thanks"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/demo-requested"
+  [headers.values]
+    X-Robots-Tag = "noindex"

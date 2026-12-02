@@ -149,3 +149,12 @@ footer .footer-grid a.footer-cta { width: fit-content; color: var(--ink); backgr
 .free-band .btn:hover { background: #2a2622; }
 .calc-out { margin-top: 6px; }
 @media (max-width: 720px) { .free-band .wrap { grid-template-columns: 1fr; } }
+
+/* The motto in every footer (CLAUDE.md rule 13) */
+.footer-motto { max-width: 22em; color: var(--paper); font: 700 1.12rem/1.2 var(--heading); letter-spacing: .02em; }
+.footer-motto span { white-space: nowrap; }
+.footer-motto span:last-child { color: var(--orange); }
+
+/* Demos page: the live books demo card beside the website builder */
+.demo-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+@media (max-width: 720px) { .demo-feature { grid-template-columns: minmax(0, 1fr); } }
