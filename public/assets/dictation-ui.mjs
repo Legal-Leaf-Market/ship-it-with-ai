@@ -793,8 +793,14 @@ export function initDictation(root, environment = globalThis) {
   const durationTimer = setInterval(() => {
     if (durationLabel) durationLabel.textContent = `${formatDuration(engine.durationMs)} recorded`;
   }, 1000);
+  const abandonForPageExit = () => {
+    if (['recording', 'paused'].includes(engine.state)) void engine.abandonForRecovery();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') abandonForPageExit();
+  });
   document.addEventListener('pagehide', () => {
-    if (['recording', 'paused'].includes(engine.state)) engine.abandonForRecovery();
+    abandonForPageExit();
     stopMeter();
     clearInterval(durationTimer);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
