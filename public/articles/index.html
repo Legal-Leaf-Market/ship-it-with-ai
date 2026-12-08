@@ -668,20 +668,12 @@
       tmp.childNodes.forEach(node => {
         if (node.nodeType !== 1) return;
         const tag = node.tagName.toLowerCase();
-        const text = node.innerHTML
-          .replace(/<a[^>]+href="([^"]+)"[^>]*>(.*?)<\/a>/g, '[$2]($1)')
-          .replace(/<strong>(.*?)<\/strong>/g, '**$1**')
-          .replace(/<em>(.*?)<\/em>/g, '*$1*')
-          .replace(/<[^>]+>/g, '');
+        const text = node.textContent.trim();
         if (tag === 'h3') md += `## ${text}\n\n`;
         else if (tag === 'blockquote') md += `> ${text}\n\n`;
         else if (tag === 'ul') {
           node.querySelectorAll('li').forEach(li => {
-            const liText = li.innerHTML
-              .replace(/<a[^>]+href="([^"]+)"[^>]*>(.*?)<\/a>/g, '[$2]($1)')
-              .replace(/<strong>(.*?)<\/strong>/g, '**$1**')
-              .replace(/<em>(.*?)<\/em>/g, '*$1*')
-              .replace(/<[^>]+>/g, '');
+            const liText = li.textContent.trim();
             md += `- ${liText}\n`;
           });
           md += '\n';
