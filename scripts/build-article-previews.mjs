@@ -55,7 +55,12 @@ ${header}
 </div></section>
 <section><div class="wrap static-article">
 <article class="article-prose">${article.bodyHtml}</article>
-<p><a class="btn" href="/articles/#${article.slug}">Open LinkedIn Share Studio</a></p>
+<div class="static-topic-actions">
+<h2>Put the idea to work</h2>
+<a class="btn" href="/demos/projection-dashboard/?topic=${article.slug}">Explore the projection dashboard</a>
+<a href="/?topic=${article.slug}#project-brief">Build a project brief from this topic</a>
+<p><a href="/articles/#${article.slug}">Open LinkedIn Share Studio</a></p>
+</div>
 </div></section>
 </main>
 ${footer}

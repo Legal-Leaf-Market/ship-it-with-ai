@@ -54,6 +54,7 @@
 </section>
 <section class="wrap demo-section" aria-label="Projection dashboard">
   <div class="demo-panel">
+    <p id="dashboard-topic-context" class="dashboard-topic-context" role="status" hidden></p>
     <iframe class="dash-frame" src="https://starlit-lamington-c88809.netlify.app/" title="Projection dashboard" loading="lazy" referrerpolicy="no-referrer"></iframe>
     <div class="dash-actions">
       <a class="pick" href="https://starlit-lamington-c88809.netlify.app/" target="_blank" rel="noopener noreferrer">Open the dashboard in its own tab</a>
@@ -62,6 +63,15 @@
   </div>
 </section>
 </main>
+<script type="module">
+  import { ARTICLE_TOPICS } from '/assets/article-topics.js';
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (Object.hasOwn(ARTICLE_TOPICS, topic)) {
+    const context = document.getElementById('dashboard-topic-context');
+    context.textContent = `Article starting point: ${ARTICLE_TOPICS[topic].title}. Explore the sample dashboard with this in mind.`;
+    context.hidden = false;
+  }
+</script>
 
 <footer>
   <div class="wrap footer-grid">

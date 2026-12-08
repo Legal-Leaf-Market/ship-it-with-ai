@@ -68,6 +68,9 @@
     #linkedinPostText { margin-top: 8px; }
     #readerView aside button { margin: 4px 4px 0 0; }
     #emptyState { text-align: center; }
+    .topic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .topic-actions h2 { flex-basis: 100%; }
+    .topic-actions a:not(.btn) { font: 700 1.15rem/1.2 var(--heading); text-decoration: underline; text-underline-offset: 3px; }
     #toast { position: fixed; bottom: 20px; right: 20px; padding: 12px; background: var(--ink); color: var(--paper); }
     #toast { z-index: 60; }
     @media (max-width: 800px) {
@@ -195,6 +198,11 @@
           <h2 id="readerTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3"></h2>
           <p id="readerSubtitle" class="text-base text-slate-600 font-medium leading-relaxed pb-5 mb-6 border-b border-slate-200"></p>
           <div id="readerBody" class="article-prose text-[15px]"></div>
+          <div class="topic-actions">
+            <h2>Put the idea to work</h2>
+            <a id="projectionTopicLink" class="btn" href="/demos/projection-dashboard/">Explore the projection dashboard</a>
+            <a id="briefTopicLink" href="/#project-brief">Build a project brief from this topic</a>
+          </div>
         </article>
 
         <!-- LinkedIn Share Studio Sidebar -->
@@ -612,6 +620,8 @@
       if (idx === -1) return;
       state.activeArticleId = id;
       const a = ARTICLES[idx];
+      document.getElementById('projectionTopicLink').href = `/demos/projection-dashboard/?topic=${encodeURIComponent(a.slug)}`;
+      document.getElementById('briefTopicLink').href = `/?topic=${encodeURIComponent(a.slug)}#project-brief`;
       document.title = `${a.title} | Ship It With AI`;
       document.querySelector('meta[property="og:title"]').content = a.title;
       document.querySelector('meta[property="og:description"]').content = a.subtitle;

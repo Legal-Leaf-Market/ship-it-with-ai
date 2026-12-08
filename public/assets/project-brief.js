@@ -1,3 +1,5 @@
+import { ARTICLE_TOPICS } from './article-topics.js';
+
 const builder = document.getElementById('brief-builder');
 const steps = [...builder.querySelectorAll('[data-brief-step]')];
 const stepLabel = document.getElementById('brief-step-label');
@@ -57,6 +59,17 @@ const pathFields = ['bottleneck', 'example', 'tools', 'frequency', 'goal'];
 let route;
 let step = 0;
 let lastApplied = '';
+
+const topic = new URLSearchParams(window.location.search).get('topic');
+const topicContext = Object.hasOwn(ARTICLE_TOPICS, topic) ? ARTICLE_TOPICS[topic] : null;
+if (topicContext) {
+  const choice = builder.querySelector(`input[name="path"][value="${topicContext.path}"]`);
+  if (choice) choice.checked = true;
+  drafts.set(topicContext.path, ['', `I read "${topicContext.title}" and want to explore how it applies to my business.`, '', '', '']);
+  const hint = document.getElementById('brief-topic-hint');
+  hint.textContent = `Starting point: ${topicContext.title}. Add your own details before sending anything.`;
+  hint.hidden = false;
+}
 
 function choosePath() {
   const chosen = builder.elements.path.value;
