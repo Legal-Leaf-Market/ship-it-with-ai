@@ -1,6 +1,6 @@
 # Ship It With AI
 
-**Built in the Midwest. Designed in Jersey. Ship it with AI.**
+**Built in the Midwest. Ship it with AI.**
 
 Jake Kennedy's site for websites, booking tools and accounting workflows for small businesses, plus hands-on AI workshops, talks and one-on-one consulting.
 
