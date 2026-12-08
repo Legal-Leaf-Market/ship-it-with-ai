@@ -1,6 +1,6 @@
 # Copilot Task 2: Production-Grade Long-Form Dictation & Voice-to-Structured-Data Engine
 
-**Target Repos:** `Legal-Leaf-Market/ship-it-with-ai` (Guided Project Brief / Voice Intake, building on PR #10, PR #12, PR #16) and reusable module for `CrossroadsWeddingCo`  
+**Target Repos:** `Legal-Leaf-Market/ship-it-with-ai` (Guided Project Brief / Voice Intake, building on PR #10, PR #12, PR #16) and reusable module for `CrossroadsWeddingCo`
 **Primary Runtime Constraint:** Must run rock-solid on **ChromeOS / Chromebook**, desktop Chrome, and mobile Safari/Chrome without losing audio on 5–15 minute continuous dictation sessions.
 
 ---
