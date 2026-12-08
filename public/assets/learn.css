@@ -11,7 +11,8 @@ html:has(#site-menu[open]) { overflow: hidden; }
 .drawer-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; }
 .drawer-top h2 { font-size: 2rem; }
 header.top .drawer-nav { display: grid; gap: 0; }
-header.top .drawer-nav a { font: 700 1.42rem/1.1 var(--heading); padding: 15px 0; border-top: 1px solid #ffffff26; }
+header.top .drawer-nav a { display: flex; align-items: center; min-height: 44px; font: 700 1.42rem/1.1 var(--heading); padding: 13px 0; border-top: 1px solid #ffffff26; }
+header.top .drawer-nav a[aria-current="page"] { color: var(--orange); }
 header.top .drawer-nav a.cta { width: fit-content; margin-top: 16px; padding: 10px 14px; }
 
 .learning-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -59,7 +60,6 @@ header.top .drawer-nav a.cta { width: fit-content; margin-top: 16px; padding: 10
 @media (max-width: 440px) { .demo-status { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { #site-menu[open] { animation: none; } }
 
-.demo-feature { padding-bottom: 0; }
 .demo-feature h2, .builder-layout h2 { font-size: clamp(2.25rem, 5vw, 3.4rem); }
 .builder-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(24px, 5vw, 58px); align-items: start; }
 .builder-editor { margin: 0; }
@@ -98,7 +98,7 @@ header.top .drawer-nav a.cta { width: fit-content; margin-top: 16px; padding: 10
 .faq summary:hover { color: var(--rust); }
 .faq p { margin-top: 10px; color: var(--ink-soft); max-width: 64ch; }
 .cta-band { border-top: 5px solid var(--orange); }
-.cta-band h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; letter-spacing: -.047em; font-size: clamp(2.6rem, 6vw, 5rem); }
+.cta-band h2 { font-family: var(--heading); font-weight: 700; letter-spacing: -.017em; font-size: clamp(2.6rem, 6vw, 5rem); }
 .work-list { display: grid; gap: 0; }
 .work-item { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 6vw, 82px); padding: 30px 0; border-top: 1px solid #78645178; scroll-margin-top: 18px; }
 .work-item:last-child { border-bottom: 1px solid #78645178; }
@@ -155,6 +155,6 @@ footer .footer-grid a.footer-cta { width: fit-content; color: var(--ink); backgr
 .footer-motto span { white-space: nowrap; }
 .footer-motto span:last-child { color: var(--orange); }
 
-/* Demos page: the live books demo card beside the website builder */
-.demo-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
-@media (max-width: 720px) { .demo-feature { grid-template-columns: minmax(0, 1fr); } }
+/* Demos page: balanced 3-up feature grid on desktop */
+.demo-feature { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+@media (max-width: 960px) { .demo-feature { grid-template-columns: minmax(0, 1fr); } }
