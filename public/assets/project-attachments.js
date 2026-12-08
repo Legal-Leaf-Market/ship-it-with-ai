@@ -33,10 +33,17 @@ async function validateAttachments() {
 
 inputs.forEach(input => input.addEventListener('change', () => { validateAttachments(); }));
 inputs[0].addEventListener('invalid', () => { attachments.open = true; });
-attachments.closest('form').addEventListener('submit', async event => {
+const form = attachments.closest('form');
+form.addEventListener('submit', async event => {
+  if (form.dataset.attachmentsValidated === 'true') {
+    delete form.dataset.attachmentsValidated;
+    return;
+  }
   event.preventDefault();
   if (await validateAttachments()) {
-    event.target.submit();
+    form.dataset.attachmentsValidated = 'true';
+    form.requestSubmit();
+    delete form.dataset.attachmentsValidated;
     return;
   }
   attachments.open = true;
