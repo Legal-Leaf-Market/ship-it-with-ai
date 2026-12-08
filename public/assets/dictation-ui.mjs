@@ -183,12 +183,30 @@ async function getTurnstileToken(endpoint, root) {
   return tokenPromise;
 }
 
+export function getDictationConsent(root) {
+  if (!root) return false;
+  const consent = root.dataset?.consent
+    ? document.querySelector(root.dataset.consent)
+    : root.querySelector?.('[data-dictation-consent]');
+  if (!consent?.checked) return false;
+  if (root.dataset?.formConsent) {
+    const linkedConsent = document.querySelector(root.dataset.formConsent);
+    if (linkedConsent && !linkedConsent.checked) return false;
+  }
+  return true;
+}
+
+export function buildDictationPayload(payload, consent, turnstileToken) {
+  return { ...payload, consent: consent === true, turnstileToken };
+}
+
 async function requestJson(endpoint, payload, root) {
   const turnstileToken = await getTurnstileToken(endpoint, root);
+  const consent = getDictationConsent(root);
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...payload, consent: true, turnstileToken }),
+    body: JSON.stringify(buildDictationPayload(payload, consent, turnstileToken)),
     credentials: 'same-origin',
   });
   let body;

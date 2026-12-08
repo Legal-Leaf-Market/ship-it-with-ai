@@ -12,6 +12,16 @@ import {
   normalizeMode,
   structurePrompt,
 } from '../netlify/functions/dictation.mjs';
+import { buildDictationPayload } from '../public/assets/dictation-ui.mjs';
+
+test('AI payloads encode withdrawn consent as false', () => {
+  assert.deepEqual(buildDictationPayload({ action: 'transcribe' }, false, 'token'), {
+    action: 'transcribe',
+    consent: false,
+    turnstileToken: 'token',
+  });
+  assert.equal(buildDictationPayload({ action: 'transcribe' }, true, 'token').consent, true);
+});
 
 test('domain spelling normalization avoids changing bare dates outside GitHub context', () => {
   assert.equal(
