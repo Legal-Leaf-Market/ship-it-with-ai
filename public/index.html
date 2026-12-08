@@ -260,6 +260,11 @@
         <span id="brief-step-label">Step 1 of 4</span>
         <progress id="brief-progress" value="1" max="4" aria-label="Project brief progress"></progress>
       </div>
+      <div id="brief-recovery" data-dictation-recovery hidden>
+        <h4>Saved voice sessions</h4>
+        <p data-recovery-status role="status" aria-live="polite"></p>
+        <ul data-recovery-list></ul>
+      </div>
 
       <div data-brief-step>
         <h3 tabindex="-1">Where should we start?</h3>
@@ -308,6 +313,53 @@
           <option value="">Choose if you know</option>
           <option>As soon as practical</option><option>In the next month or two</option><option>Later this year</option><option>Just exploring</option>
         </select>
+        <section class="dictation-panel" data-dictation-root data-mode="project-brief" data-target="#brief-voice-notes" data-audio-input="#project-dictation-audio" data-form-consent="#discovery-consent" data-recovery-target="#brief-recovery" tabindex="0" aria-label="Project brief dictation controls">
+          <h4>Prefer to talk it through?</h4>
+          <p>Dictation stays on this device until you attach it with your inquiry. Recording is optional and stops after 15 minutes.</p>
+          <p class="dictation-keyboard-help">Focus this panel and hold Space to record. Ctrl/Cmd+Shift+M toggles recording.</p>
+          <label><input type="checkbox" data-dictation-consent> I agree to send this recording for project discovery and AI-assisted review.</label>
+          <label for="brief-voice-notes">Spoken context</label>
+          <textarea id="brief-voice-notes" name="voice-notes" rows="4" maxlength="5000" placeholder="Your spoken notes will appear here for review."></textarea>
+          <div class="dictation-controls">
+            <label>Microphone
+              <select data-dictation-device><option value="">Default microphone</option></select>
+            </label>
+            <canvas data-dictation-meter aria-label="Live microphone input level"></canvas>
+            <div class="recorder-actions">
+              <button type="button" data-dictation-start>Start dictation</button>
+              <button type="button" data-dictation-pause hidden>Pause</button>
+              <button type="button" data-dictation-resume hidden>Resume</button>
+              <button type="button" data-dictation-finish hidden>Finish &amp; polish</button>
+              <button type="button" data-dictation-discard hidden>Remove saved recording</button>
+              <button type="button" data-dictation-download hidden>Download audio copy</button>
+            </div>
+            <p data-dictation-interim aria-live="polite"></p>
+            <p data-dictation-duration>00m 00s recorded</p>
+            <p data-dictation-status role="status" aria-live="polite"></p>
+            <div data-turnstile aria-live="polite"></div>
+            <audio data-dictation-preview controls playsinline hidden aria-label="Review your project brief recording"></audio>
+            <div class="dictation-results">
+              <div class="dictation-results-tabs">
+                <button type="button" data-transcript-view="raw">Raw Verbatim</button>
+                <button type="button" data-transcript-view="clean">Clean Mode</button>
+              </div>
+              <label for="brief-dictation-transcript">Transcript for review</label>
+              <textarea id="brief-dictation-transcript" data-dictation-transcript rows="5" readonly></textarea>
+              <button type="button" data-dictation-apply>Apply transcript to notes</button>
+              <label>Output format
+                <select data-dictation-mode>
+                  <option value="project-brief">Project Brief</option>
+                  <option value="accounting-discovery">Accounting Discovery</option>
+                  <option value="copilot-task">#321 / Copilot Task</option>
+                </select>
+              </label>
+              <button type="button" data-dictation-structure>Structure transcript</button>
+              <label for="brief-dictation-structured">Structured output</label>
+              <textarea id="brief-dictation-structured" data-dictation-structured rows="8" readonly></textarea>
+              <button type="button" data-dictation-insert-structured>Insert structured output</button>
+            </div>
+          </div>
+        </section>
       </div>
 
       <div data-brief-step hidden>
@@ -425,7 +477,7 @@
       <p class="lede">A line or two about the job and where it gets stuck is plenty.</p>
       <p class="book-alt">Here for the books demo? <a href="#demo-call">Request a demo call</a> instead. It only asks for your name, email and a good time.</p>
     </div>
-    <form class="booking" name="booking" method="POST" action="/thanks" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company-url">
+    <form class="booking" id="booking" name="booking" method="POST" action="/thanks" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company-url">
       <input type="hidden" name="subject" value="New Ship It With AI booking request">
       <p class="hidden"><label>Leave this empty <input name="company-url"></label></p>
       <div class="row">
@@ -486,19 +538,58 @@
           <div id="discovery-questions" aria-live="polite"></div>
           <label for="discovery-notes">Your notes (optional)</label>
           <textarea id="discovery-notes" name="discovery-notes" rows="5" maxlength="12000" placeholder="Tell me what happens in your own words."></textarea>
-          <p>Optional audio is recorded only after you press Record and grant microphone access. Preview or remove it before submitting. Jake will review your submission and may use AI-assisted tools to analyze it for your project. Do not include passwords, tax IDs, payment details, or identifiable customer records.</p>
+          <p>Optional audio is recorded only after you agree and press Start dictation. It is saved locally in 10-second chunks. Preview or remove it before submitting. Do not include passwords, tax IDs, payment details, or identifiable customer records.</p>
           <label><input type="checkbox" id="discovery-consent" name="discovery-consent" value="yes"> I agree to send my optional recording for project discovery and AI-assisted review.</label>
-          <div id="discovery-audio-controls" hidden>
-            <div class="recorder-actions">
-              <button type="button" id="discovery-start">Record my answer</button>
-              <button type="button" id="discovery-stop" hidden>Stop recording</button>
-              <button type="button" id="discovery-attach" hidden>Attach answer</button>
-              <button type="button" id="discovery-remove" hidden>Discard answer</button>
+          <div class="dictation-panel" data-dictation-root data-mode="accounting-discovery" data-context="accounting" data-target="#discovery-notes" data-audio-input="#accounting-dictation-audio" data-consent="#discovery-consent" tabindex="0" role="group" aria-label="Accounting discovery dictation controls">
+            <h4>Dictate your discovery notes</h4>
+            <p class="dictation-keyboard-help">Focus this panel and hold Space to record. Ctrl/Cmd+Shift+M toggles recording.</p>
+            <div class="dictation-controls">
+              <label>Microphone
+                <select data-dictation-device><option value="">Default microphone</option></select>
+              </label>
+              <canvas data-dictation-meter aria-label="Live microphone input level"></canvas>
+              <div class="recorder-actions">
+                <button type="button" data-dictation-start>Start dictation</button>
+                <button type="button" data-dictation-pause hidden>Pause</button>
+                <button type="button" data-dictation-resume hidden>Resume</button>
+                <button type="button" data-dictation-finish hidden>Finish &amp; polish</button>
+                <button type="button" data-dictation-discard hidden>Remove saved recording</button>
+                <button type="button" data-dictation-download hidden>Download audio copy</button>
+              </div>
+              <p data-dictation-interim aria-live="polite"></p>
+              <p data-dictation-duration>00m 00s recorded</p>
+              <p data-dictation-status role="status" aria-live="polite"></p>
+              <div data-turnstile aria-live="polite"></div>
+              <audio data-dictation-preview controls playsinline hidden aria-label="Review your accounting discovery recording"></audio>
+              <div data-dictation-recovery hidden>
+                <h5>Saved voice sessions</h5>
+                <ul data-recovery-list></ul>
+              </div>
+              <div class="dictation-results">
+                <div class="dictation-results-tabs">
+                  <button type="button" data-transcript-view="raw">Raw Verbatim</button>
+                  <button type="button" data-transcript-view="clean">Clean Mode</button>
+                </div>
+                <label for="discovery-transcript">Transcript for review</label>
+                <textarea id="discovery-transcript" data-dictation-transcript rows="5" readonly></textarea>
+                <button type="button" data-dictation-apply>Apply transcript to notes</button>
+                <label>Output format
+                  <select data-dictation-mode>
+                    <option value="accounting-discovery">Accounting Discovery</option>
+                    <option value="project-brief">Project Brief</option>
+                    <option value="copilot-task">#321 / Copilot Task</option>
+                  </select>
+                </label>
+                <button type="button" data-dictation-structure>Structure transcript</button>
+                <label for="discovery-structured">Structured output</label>
+                <textarea id="discovery-structured" data-dictation-structured rows="8" readonly></textarea>
+                <button type="button" data-dictation-insert-structured>Insert structured output</button>
+              </div>
             </div>
-            <audio id="discovery-preview" controls hidden></audio>
-            <p id="discovery-status" role="status"></p>
           </div>
           <div class="field"><label for="discovery-audio">Or attach an existing audio answer</label><input type="file" id="discovery-audio" name="discovery-audio" accept="audio/*"></div>
+          <input type="file" id="project-dictation-audio" name="project-dictation-audio" accept="audio/*" hidden tabindex="-1">
+          <input type="file" id="accounting-dictation-audio" name="accounting-dictation-audio" accept="audio/*" hidden tabindex="-1">
         </div>
         <p id="attachment-size" role="status"></p>
         <input type="file" name="screen-recording" id="screen-recording" hidden tabindex="-1">

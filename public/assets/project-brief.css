@@ -84,8 +84,81 @@
 .brief-recorder h3 { font-size: 1.65rem; }
 .recorder-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .brief-recorder video { width: 100%; max-height: 260px; margin-top: 10px; background: #161210; }
+.dictation-panel {
+  min-width: 0;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid currentColor;
+}
+.dictation-panel:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.dictation-panel h4 { margin: 0 0 6px; font-size: 1.35rem; }
+.dictation-panel h5 { margin: 0 0 8px; }
+.dictation-panel p { margin-block: 8px; }
+.dictation-panel label { display: block; margin-top: 10px; font-weight: 600; }
+.dictation-panel label input[type="checkbox"] { width: auto; margin-right: 6px; }
+.dictation-panel select, .dictation-panel textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #786451a0;
+  color: var(--ink);
+  background: #fff9ec;
+  font: inherit;
+}
+.dictation-panel textarea { resize: vertical; }
+.dictation-controls { min-width: 0; }
+.dictation-controls canvas {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-block: 8px;
+  background: #fff9ec;
+}
+.dictation-panel [data-dictation-status] {
+  min-height: 1.5em;
+  padding: 6px 9px;
+  border-left: 3px solid var(--orange);
+  background: #fff9ec;
+  color: var(--ink);
+}
+.dictation-panel [data-dictation-interim] { min-height: 1.3em; font-style: italic; }
+.dictation-results { display: grid; gap: 8px; margin-top: 14px; }
+.dictation-results-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.dictation-results button, [data-recovery-list] button {
+  min-height: 42px;
+  padding: 7px 11px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: 600 .89rem/1.3 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.dictation-panel [data-dictation-recovery] {
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px solid var(--orange);
+}
+.dictation-panel [data-recovery-list] { padding-left: 20px; }
+.dictation-panel [data-recovery-list] li + li { margin-top: 10px; }
+.dictation-panel [data-dictation-preview] { display: block; width: 100%; margin-top: 10px; }
+.dictation-panel [data-dictation-structured] { font-family: var(--mono); font-size: .86rem; }
+.brief-card .dictation-panel {
+  color: var(--ink);
+  border-color: #78645178;
+  background: #fff4e2;
+}
+.brief-card .dictation-panel .recorder-actions button,
+.brief-card .dictation-results button {
+  color: var(--ink);
+}
+.brief-card .dictation-panel [data-dictation-status] { background: #fff9ec; }
 @media (max-width: 760px) {
   .brief-layout { grid-template-columns: minmax(0, 1fr); }
+  .dictation-panel { padding: 11px; }
+  .dictation-results button, [data-recovery-list] button { max-width: 100%; }
 }
 
 .project-dictation {
