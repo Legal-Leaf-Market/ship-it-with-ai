@@ -10,6 +10,7 @@ import {
 
 const AUDIO_INPUT_ID = 'accounting-dictation-audio';
 const SUBMITTED_SESSIONS_KEY = 'shipit-dictation-submitted';
+const SUBMISSION_PENDING_KEY = 'shipit-dictation-submission-pending';
 const MAX_TRANSCRIPTION_BYTES = 4_000_000;
 let focusedRoot;
 let turnstileConfigPromise;
@@ -704,8 +705,14 @@ export function initDictation(root, environment = globalThis) {
       return;
     }
   });
-  form?.addEventListener('formdata', () => {
+  form?.addEventListener('submit', event => {
+    if (event.defaultPrevented) return;
     for (const sessionId of attachedSessionIds) saveSubmittedSession(sessionId);
+    try {
+      sessionStorage.setItem(SUBMISSION_PENDING_KEY, '1');
+    } catch (error) {
+      throw new Error('The request could not record a safe local audio cleanup marker.');
+    }
   });
 
   function mirrorConsent(source, destination) {
@@ -804,8 +811,14 @@ export function initDictation(root, environment = globalThis) {
   const durationTimer = setInterval(() => {
     if (durationLabel) durationLabel.textContent = `${formatDuration(engine.durationMs)} recorded`;
   }, 1000);
+  const abandonForPageExit = () => {
+    if (['recording', 'paused'].includes(engine.state)) void engine.abandonForRecovery();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') abandonForPageExit();
+  });
   document.addEventListener('pagehide', () => {
-    if (['recording', 'paused'].includes(engine.state)) engine.abandonForRecovery();
+    abandonForPageExit();
     stopMeter();
     clearInterval(durationTimer);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -815,6 +828,13 @@ export function initDictation(root, environment = globalThis) {
 }
 
 export async function clearSubmittedDictationSessions() {
+  if (!sessionStorage.getItem(SUBMISSION_PENDING_KEY)) return;
+  if (!document.referrer) return;
+  try {
+    if (new URL(document.referrer).origin !== document.location.origin) return;
+  } catch (error) {
+    return;
+  }
   const rawIds = localStorage.getItem(SUBMITTED_SESSIONS_KEY);
   if (!rawIds) return;
   let ids;
@@ -831,6 +851,7 @@ export async function clearSubmittedDictationSessions() {
   const store = new IndexedDbDictationStore();
   for (const id of ids) await store.deleteSession(id);
   localStorage.removeItem(SUBMITTED_SESSIONS_KEY);
+  sessionStorage.removeItem(SUBMISSION_PENDING_KEY);
   await store.close();
 }
 

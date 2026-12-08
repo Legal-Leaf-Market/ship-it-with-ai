@@ -146,6 +146,31 @@ test('recording persists 10-second chunks and keeps the selected audio codec', a
   assert.equal(engine.state, 'ready');
 });
 
+test('abandoning for recovery stops first and awaits the final chunk write', async () => {
+  const { engine } = makeEngine();
+  await engine.start({ mode: 'project-brief' });
+  let stopCalls = 0;
+  let metadataWrites = 0;
+  const stop = engine.recorder.stop.bind(engine.recorder);
+  const saveMetadata = engine.saveMetadata.bind(engine);
+  engine.recorder.stop = () => {
+    stopCalls += 1;
+    stop();
+  };
+  engine.saveMetadata = async (...args) => {
+    metadataWrites += 1;
+    await saveMetadata(...args);
+  };
+  await Promise.all([engine.abandonForRecovery(), engine.abandonForRecovery()]);
+  const chunks = await engine.store.getChunks(engine.session.sessionId);
+  assert.equal(chunks.length, 1);
+  assert.equal(await chunks[0].blob.text(), 'final');
+  assert.equal(engine.store.sessions.get(engine.session.sessionId).status, 'recoverable');
+  assert.equal(engine.stream, undefined);
+  assert.equal(stopCalls, 1);
+  assert.equal(metadataWrites, 1);
+});
+
 test('speech timeout restarts with 150, 300, and 600 millisecond backoff', async () => {
   const { engine, timers } = makeEngine();
   await engine.start();
