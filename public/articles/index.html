@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editorial Library and LinkedIn Share Studio | Ship It With AI</title>
+  <meta name="description" content="Explore nine essays on fintech, AI engineering and organizational psychology, with a LinkedIn sharing studio for each article.">
+  <link rel="canonical" href="https://shipitwithai.heartofcolumbus.shop/articles/">
+  <meta property="og:site_name" content="Ship It With AI">
+  <meta property="og:title" content="Editorial Library and LinkedIn Share Studio | Ship It With AI">
+  <meta property="og:description" content="Nine essays on fintech, AI engineering and organizational psychology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shipitwithai.heartofcolumbus.shop/articles/">
+  <meta property="og:image" content="https://shipitwithai.heartofcolumbus.shop/images/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/learn.css">
+  <script src="/assets/menu.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Editorial Library and LinkedIn Share Studio","url":"https://shipitwithai.heartofcolumbus.shop/articles/"}</script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .article-prose p { margin-bottom: 1.15rem; line-height: 1.72; color: #1e293b; }
+    .article-prose h3 { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.75rem; margin-bottom: 0.6rem; }
+    .article-prose ul { list-style: disc; padding-left: 1.35rem; margin-bottom: 1.15rem; color: #1e293b; }
+    .article-prose li { margin-bottom: 0.45rem; line-height: 1.65; }
+    .article-prose a { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+    .article-prose a:hover { color: #1d4ed8; }
+    .article-prose blockquote { border-left: 3px solid #0f172a; padding-left: 1rem; margin: 1.25rem 0; color: #334155; font-style: italic; background: #f8fafc; padding-top: 0.6rem; padding-bottom: 0.6rem; border-radius: 0 0.375rem 0.375rem 0; }
+    main { width: min(100% - 36px, 1152px); margin: 0 auto; padding: 32px 0 64px; }
+    main section { padding-block: 0; }
+    main h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin: 10px 0; }
+    main h2 { font-size: 1.8rem; line-height: 1.1; }
+    main .article-prose h3 { font-size: 1.6rem; color: var(--ink); }
+    main .article-prose a { color: var(--rust); }
+    main button, main a { cursor: pointer; }
+    #libraryView > div:first-child, #articlesGrid > div, #readerView article, #readerView aside > div, #emptyState {
+      background: var(--surface); border: 1px solid var(--line); padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    #libraryView > div:first-child { margin-bottom: 24px; }
+    #libraryView > div:first-child > div { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+    #libraryView > div:first-child > div > div:first-child { max-width: 700px; }
+    #libraryView > div:first-child > div > div:last-child { width: min(100%, 320px); flex-shrink: 0; }
+    #libraryView > div:first-child p { color: var(--ink-soft); }
+    #exportAllBtn { margin-top: 16px; }
+    #libraryView > div:nth-child(2) { display: flex; gap: 16px; justify-content: space-between; margin-bottom: 24px; }
+    #categoryTabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    #searchInput { min-width: 230px; }
+    #articlesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    #articlesGrid > div { display: flex; flex-direction: column; justify-content: space-between; }
+    #articlesGrid h2 { margin: 12px 0; }
+    #articlesGrid p { color: var(--ink-soft); margin-bottom: 16px; }
+    #articlesGrid > div > div:last-child > div:first-child { color: var(--rust); font-weight: 700; margin-bottom: 16px; }
+    #articlesGrid > div > div:last-child > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+    main button:not(.btn), #articlesGrid a, #linkedinIntentBtn { display: inline-block; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink); padding: 9px 12px; font: 700 1rem/1.2 var(--heading); text-decoration: none; }
+    main button:hover, #articlesGrid a:hover, #linkedinIntentBtn:hover { background: var(--orange); color: var(--ink); }
+    #categoryTabs button.bg-slate-900, .read-btn, #copyLinkedinPostBtn { background: var(--ink) !important; color: var(--paper) !important; }
+    #readerView > div:first-child { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    #readerView > div:nth-child(2) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 24px; align-items: start; }
+    #readerTitle { font-size: clamp(2.2rem, 4vw, 3.5rem); margin: 16px 0; }
+    #readerSubtitle { color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px; }
+    #readerView aside h2 { margin-bottom: 12px; }
+    #readerView aside > div > div { margin-bottom: 16px; }
+    #shareUrlPreview { overflow-wrap: anywhere; background: var(--paper); padding: 8px; }
+    #linkedinPostText { margin-top: 8px; }
+    #readerView aside button { margin: 4px 4px 0 0; }
+    #emptyState { text-align: center; }
+    .topic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .topic-actions h2 { flex-basis: 100%; }
+    .topic-actions a:not(.btn) { font: 700 1.15rem/1.2 var(--heading); text-decoration: underline; text-underline-offset: 3px; }
+    #toast { position: fixed; bottom: 20px; right: 20px; padding: 12px; background: var(--ink); color: var(--paper); }
+    #toast { z-index: 60; }
+    @media (max-width: 800px) {
+      #articlesGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #readerView > div:nth-child(2) { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      #libraryView > div:first-child > div, #libraryView > div:nth-child(2) { flex-direction: column; align-items: stretch; }
+      #articlesGrid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/"><i aria-hidden="true"></i>Ship It With AI</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/" aria-current="page">Articles</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Menu</button>
+  </div>
+  <dialog id="site-menu" aria-labelledby="menu-title">
+    <div class="drawer-top"><h2 id="menu-title">Menu</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+    <nav class="drawer-nav" aria-label="Mobile navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/" aria-current="page">Articles</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+  </dialog>
+</header>
+
+  <!-- Main Container -->
+  <main id="main" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Library View -->
+    <section id="libraryView">
+      <!-- Hero + Canonical Base URL Config -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 mb-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">
+              9 Publish-Ready Essays · Grounded in Dec 2026 Market Data
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+              Fintech Reality, Agentic Code, &amp; Human Wiring
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Built for founders, CPAs, and AI builders who ship real systems. Every article includes inline primary citations, a canonical slug, a ready-to-paste LinkedIn promo post, and a one-click LinkedIn share link.
+            </p>
+            <button id="exportAllBtn" type="button" class="btn mt-4">Export All 9 (.md)</button>
+            <a href="https://www.linkedin.com/in/shipitwithai/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+          </div>
+          <div class="w-full lg:w-80 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <label for="baseUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">
+              Canonical Base URL (for LinkedIn Share Links)
+            </label>
+            <input id="baseUrlInput" type="url"
+                   value="https://shipitwithai.heartofcolumbus.shop/articles/"
+                   class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p class="text-[11px] text-slate-500 mt-1.5">
+              Updates every article's share URL and LinkedIn intent link live.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div id="categoryTabs" class="flex flex-wrap gap-2">
+          <button type="button" data-category="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors">All (9)</button>
+          <button type="button" data-category="fintech" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Fintech &amp; Bank OS (3)</button>
+          <button type="button" data-category="engineering" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">AI Engineering (2)</button>
+          <button type="button" data-category="psychology" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">Human &amp; Org Psych (4)</button>
+        </div>
+        <div class="w-full sm:w-64">
+          <input id="searchInput" type="search" aria-label="Search articles" placeholder="Search titles, metrics, tags..."
+                 class="w-full px-3.5 py-1.5 text-sm rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <!-- Article Cards Grid -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <noscript><p>JavaScript is required for the share studio. Read the articles from the links below:</p>
+        <ul>
+          <li><a href="/articles/fintech-valuation-reset-2026/">Fintech valuation reset</a></li>
+          <li><a href="/articles/beyond-quickbooks-headless-gl/">Beyond QuickBooks</a></li>
+          <li><a href="/articles/accountability-for-ai-cas/">Accountability for AI</a></li>
+          <li><a href="/articles/browser-extensions-integration-layer/">Browser extensions as an integration layer</a></li>
+          <li><a href="/articles/why-40-percent-agentic-ai-fails/">Why agentic AI projects fail</a></li>
+          <li><a href="/articles/two-way-translation-mbti-cpas/">Two-way translation</a></li>
+          <li><a href="/articles/elephant-rider-and-controller/">The elephant, the rider, and the controller</a></li>
+          <li><a href="/articles/enneagram-of-software-adoption/">The enneagram of software adoption</a></li>
+          <li><a href="/articles/predictable-success-ai-pitch/">Predictable success and AI pitches</a></li>
+        </ul>
+      </noscript>
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <p class="text-slate-600 font-medium">No articles match that filter. Clear search to view all 9.</p>
+      </div>
+    </section>
+
+    <!-- Reader & LinkedIn Studio View -->
+    <section id="readerView" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button id="backToLibraryBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+          &larr; All 9 Articles
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="prevArticleBtn" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+            &larr; Prev
+          </button>
+          <button id="nextArticleBtn" type="button"
+                  class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Article Body -->
+        <article class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-9 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="readerCategory" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700"></span>
+            <span id="readerReadTime" class="text-xs text-slate-500 font-medium"></span>
+            <span class="text-xs text-slate-400">·</span>
+            <span id="readerMetricBadge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <h2 id="readerTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3"></h2>
+          <p id="readerSubtitle" class="text-base text-slate-600 font-medium leading-relaxed pb-5 mb-6 border-b border-slate-200"></p>
+          <div id="readerBody" class="article-prose text-[15px]"></div>
+          <div class="topic-actions">
+            <h2>Put the idea to work</h2>
+            <a id="projectionTopicLink" class="btn" href="/demos/projection-dashboard/">Explore the projection dashboard</a>
+            <a id="briefTopicLink" href="/#project-brief">Build a project brief from this topic</a>
+          </div>
+        </article>
+
+        <!-- LinkedIn Share Studio Sidebar -->
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-slate-900 text-sm">LinkedIn Share Studio</h2>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700">Ready to Post</span>
+            </div>
+
+            <div class="mb-3">
+              <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Article URL for LinkedIn previews</div>
+              <p class="text-xs mb-2">LinkedIn previews use a separate article URL because crawlers cannot read URL fragments.</p>
+              <div id="shareUrlPreview" class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-2 break-all font-mono"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <a id="linkedinIntentBtn" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold transition-colors text-center">
+                Share on LinkedIn
+              </a>
+              <button id="copyShareUrlBtn" type="button"
+                      class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+                Copy URL
+              </button>
+            </div>
+
+            <div class="mb-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Companion LinkedIn Post</span>
+                <span id="postCharCount" class="text-[11px] text-slate-400"></span>
+              </div>
+              <textarea id="linkedinPostText" rows="11" aria-label="Companion LinkedIn post"
+                        class="w-full text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              <button id="copyLinkedinPostBtn" type="button"
+                      class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                Copy LinkedIn Post
+              </button>
+              <button id="copyArticleMdBtn" type="button"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+                Copy Full Article (Markdown)
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-mark">Ship It With AI</p>
+      <p class="footer-motto"><span>Built in the Midwest.</span> <span>Ship it with AI.</span></p>
+      <p>Jake Kennedy · Columbus, Indiana · in person around Bartholomew County or online</p>
+    </div>
+    <nav aria-label="Services"><p class="footer-h">Services</p><a href="/services/websites/">Websites and online stores</a><a href="/services/small-business-erp/">Small business ERP</a><a href="/services/marketing/">Marketing</a><a href="/services/custom-tools/">Custom tools and automation</a><a href="/services/ongoing-care/">Ongoing care</a><a href="/services/consulting/">One-on-one consulting</a></nav>
+    <nav aria-label="Learn"><p class="footer-h">Learn</p><a href="/tutorials/">Tutorials</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops and talks</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a></nav>
+    <div><p class="footer-h">Start</p><a class="footer-cta" href="/free-prototype/">Free consultation and prototype</a><a href="/?session=consulting#book">Send a note</a></div>
+  </div>
+  <div class="wrap footer-family">
+    <p class="footer-h">My live work, open to visit</p>
+    <p><a href="https://heartofcolumbus.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Heart of Columbus</a>, the Columbus directory · <a href="https://crossroadsweddingco.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Crossroads Wedding &amp; Event Co.</a>, booking software in use · <a href="https://kawaiikatz.heartofcolumbus.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Kawaii Katz</a>, Ada’s storefront · <a href="https://legalleafmarket.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Legal Leaf Cafe &amp; Market</a> (21+), catalog and launch site</p>
+    <p class="footer-tie">These are my own businesses and my family’s. <a href="/work/">How each one was built</a></p>
+  </div>
+</footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: 1,
+        slug: "fintech-valuation-reset-2026",
+        category: "fintech",
+        categoryLabel: "Fintech & Bank OS",
+        readTime: "4 min read",
+        metric: "BILL $6B · Expensify $170M · Ramp $60B",
+        title: "BILL at $6B, Expensify at $170M, Ramp at $60B: What the Great Fintech Valuation Reset Teaches Small Builders",
+        subtitle: "The ZIRP-era fintech playbook just got audited by the public markets. Here is why thin workflow wrappers collapsed while balance-sheet distribution compounded.",
+        tags: ["BILL", "Ramp", "Expensify", "Brex", "Fintech"],
+        linkedinPost: `The fintech scoreboard just got wildly honest.\n\nLook at where the 2021-2026 reset landed:\n• BILL agreed to a $6.0B take-private (down >80% from its ~$34B peak)\n• Brex sold to Capital One for $5.15B (down from $12.3B)\n• Expensify sits at ~$170M market cap (-93.85% from peak)\n• Meanwhile, Ramp hit a $60B valuation on $2B+ ARR\n\nWhat separates the survivors from the take-privates isn't prettier expense forms. It's who owns the wedge without paying a 51% rewards tax or a bloated sales org.\n\nFull breakdown for small AI & fintech builders on Ship It With AI 👇\n`,
+        bodyHtml: `
+          <p>If you want to know what actually creates enterprise value in B2B finance right now, stop reading 2021 pitch decks and look at the December 2026 scoreboard. It is brutal, unambiguous, and weirdly encouraging if you are a small builder.</p>
+          <p>On November 19, 2026, <a href="https://investor.bill.com/news/news-details/2026/BILL-Agrees-to-be-Acquired-by-TPG-in-Partnership-with-Corpay/default.aspx" target="_blank" rel="noopener noreferrer">BILL agreed to be taken private by TPG and Corpay for $6.0 billion</a> ($63.25/share), a >80% haircut from its ~$34B peak, even though <a href="https://investor.bill.com/news/news-details/2026/BILL-Reports-First-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx" target="_blank" rel="noopener noreferrer">Q1 FY27 revenue still hit $353.8M</a>. Months earlier, <a href="https://www.paymentsdive.com/news/capital-one-acquire-brex-5-billion-fintech/810319/" target="_blank" rel="noopener noreferrer">Capital One acquired Brex for $5.15 billion</a> (down from $12.3B). Meanwhile, <a href="https://stockanalysis.com/stocks/exfy/market-cap/" target="_blank" rel="noopener noreferrer">Expensify's market cap</a> compressed 93.85% from its highs to roughly $170M, and Intuit unloaded <a href="https://mlq.ai/research/intuit-q1-fy2027-revenue-up-12-to-4-35b-credit-karma-outlook-cut-to-3-7-mailchimp-sold/" target="_blank" rel="noopener noreferrer">Mailchimp for $3.68B</a>, 31 cents on the dollar of its $12B price tag.</p>
+          <p>And sitting right across the table from that carnage: <a href="https://www.prnewswire.com/news-releases/ramp-reaches-60-billion-valuation-as-annualized-revenue-tops-2-billion-302909315.html" target="_blank" rel="noopener noreferrer">Ramp hit a $60 billion valuation</a> on October 15, 2026 after crossing $2 billion in annualized revenue across 85,000+ businesses, cash-flow positive.</p>
+          <h3>Why the Gap Exploded</h3>
+          <p>The difference isn't "AI features." Every incumbent slapped an AI copilot onto its sidebar two years ago. The difference is structural economics:</p>
+          <ul>
+            <li><strong>The Rewards &amp; Channel Tax:</strong> BILL's Spend &amp; Expense rewards ate roughly half of gross interchange, while its Embedded Solutions channel shrank 16.2% from 288,500 businesses in mid-2024 to 241,900 by late 2026. Paying customers to swipe a card only works if your software expands net retention on its own.</li>
+            <li><strong>Zero-Friction Wedge vs. Suite Bloat:</strong> Ramp used a $0/user/month free tier, 2% APY checking, and automated policy enforcement as a wedge into the CFO's real workflow, then compounded into procurement, AP, and treasury. Legacy suites tried to acquire their way into breadth (Invoice2go, Mailchimp) and choked on goodwill.</li>
+            <li><strong>Thin UIs Get Commoditized:</strong> When AI coding tools cut the cost of building CRUD interfaces and receipt parsers to near zero, a standalone expense wrapper cannot defend $15/seat/month.</li>
+          </ul>
+          <blockquote>Lesson for small builders: Do not build a "better form" for finance teams. Build either the immutable source of truth underneath the workflow, or the zero-migration wedge that sits directly inside the tools they already refuse to leave.</blockquote>
+          <h3>The Small-Team Advantage in 2027</h3>
+          <p>You don't need $1.85B in venture funding to apply this. In fact, small AI-native teams have a structural edge over $6B private-equity roll-ups: you have zero legacy COBOL/SAP acquisitions to glue together, zero bloated go-to-market burn, and you can ship a focused workflow wedge for $25-$100/month with software-level gross margins.</p>
+        `
+      },
+      {
+        id: 2,
+        slug: "beyond-quickbooks-headless-gl",
+        category: "fintech",
+        categoryLabel: "Fintech & Bank OS",
+        readTime: "4 min read",
+        metric: "QBO +70% Price Hike · 97.8% AI Ledger",
+        title: "Beyond QuickBooks: Why Multi-Entity Businesses Are Outgrowing Bolt-On Suites for Headless, Immutable GL Truth",
+        subtitle: "QuickBooks Online list prices jumped up to 70% in two years. Adding a second LLC shouldn't require duct-taping five subscriptions or jumping straight to a $57K/yr ERP.",
+        tags: ["QuickBooks", "Multi-Entity", "Headless Ledger", "Twisp", "Digits"],
+        linkedinPost: `Every founder with 2+ LLCs eventually hits the QuickBooks wall.\n\nIn the last two years, QuickBooks Online list prices jumped 27% to 70% (Advanced went $200 → $340/mo). If you outgrow it, the traditional jump is Sage Intacct at ~$57K/yr median + implementation.\n\nMeanwhile, the architecture of accounting itself is flipping:\n• Headless immutable ledgers (Twisp, Formance)\n• Agent-harnessed GLs (Digits AGL hit 97.8% accuracy with a 38-tool MCP)\n• Clean multi-entity isolation without per-file Frankensteins\n\nWhy multi-entity businesses are done paying suite taxes for 1990s database schemas 👇\n`,
+        bodyHtml: `
+          <p>There is a very specific rite of passage in small business: you open a second LLC, try to run intercompany transfers in QuickBooks Online, and slowly realize your accounting software was designed in an era when one company equaled one file.</p>
+          <p>Meanwhile, the price of staying in that single-file world just spiked. Between August 2024 and September 2026, <a href="https://kiwibooks.ai/blog/quickbooks-price-increase-2026" target="_blank" rel="noopener noreferrer">QuickBooks Online list prices jumped 27% to 70%</a>, Simple Start moved from $30 to $38, Plus from $90 to $140, and Advanced from $200 to $340/month. Multiply that across four entities, add payroll, add a consolidation spreadsheet, and you are paying enterprise money for a glorified shoebox.</p>
+          <h3>The Awkward Middle Between QBO and $57K ERPs</h3>
+          <p>Intuit noticed the churn and launched Intuit Enterprise Suite (IES) to keep growing multi-entity firms in-house, but <a href="https://www.reddit.com/r/Accounting/comments/1rvad34/intuit_enterprise_suite_ies/" target="_blank" rel="noopener noreferrer">practitioners on r/Accounting</a> have been blunt about rough edges and "BETA product" growing pains. Step up to the traditional mid-market, <a href="https://www.truewind.ai/blog/sage-intacct-for-family-offices" target="_blank" rel="noopener noreferrer">Sage Intacct</a>, and you are looking at a ~$56.9K/year median deal, 1-1.75x implementation fees, and $200-$300/hour VAR support, while still lacking native brokerage reconciliation.</p>
+          <h3>Enter Headless, Immutable GL Truth</h3>
+          <p>In 2026, a much cleaner architectural pattern broke through:</p>
+          <ul>
+            <li><strong>Ledger-as-a-Service (LaaS):</strong> Platforms like <a href="https://www.twisp.com/" target="_blank" rel="noopener noreferrer">Twisp</a> (sub-30ms immutable double-entry with hash-chained history and time-travel queries) and <a href="https://www.formance.com/blog/competitive/modern-treasury-alternatives-2026" target="_blank" rel="noopener noreferrer">Formance</a> proved that multi-entity, multi-party settlement belongs inside the ledger schema itself, not in application glue.</li>
+            <li><strong>Ledger-Harnessed Agents:</strong> On December 7, 2026, <a href="https://ffnews.com/news/digits-launches-the-first-ledger-harnessed-agents-for-smb-accounting-955f150b" target="_blank" rel="noopener noreferrer">Digits launched Autonomous General Ledger (AGL)</a>, hitting 97.8% categorization accuracy alongside a 38-tool MCP server.</li>
+          </ul>
+          <blockquote>When the database itself enforces double-entry balance, tenant isolation, and immutable period-close locks, AI stops being a risky chatbot and becomes a reliable bookkeeper.</blockquote>
+          <p>For multi-entity operators, whether you run three event venues and a landscaping arm, or a 12-entity family office, the future isn't another bloated ERP suite. It is a clean, headless GL-truth core that treats every entity as a first-class isolated ledger with unified roll-up reporting.</p>
+        `
+      },
+      {
+        id: 3,
+        slug: "accountability-for-ai-cas",
+        category: "fintech",
+        categoryLabel: "Fintech & Bank OS",
+        readTime: "4 min read",
+        metric: "50% CAS Margin · $257K Rev/FTE",
+        title: "Accountability for AI: How Top CPA Advisory Practices Hit $257K/FTE Without Losing Audit Trails or Client Trust",
+        subtitle: "PE-backed CPA roll-ups have 20% turnover and 4.4% organic growth. Meanwhile, niched CAS practices are clearing 50% margins, by pairing AI leverage with verifiable close proof.",
+        tags: ["CPA", "CAS", "BPM", "Decimal", "KnowLedger"],
+        linkedinPost: `The December 8, 2026 AICPA/CPA.com CAS Benchmark Survey just dropped, and the gap between average firms and top performers is wild:\n\n• Median CAS margin: 50%\n• Top-performing revenue/FTE: $257,000\n• Firms >=80% niched earn $27.9K/client vs $8.9K (>3x)\n\nMeanwhile, BPM's Outlook 2027 named the #1 enterprise demand: "Accountability for AI."\n\nPure headcount CAS doesn't scale (just ask Decimal, which sold its 82-person direct services arm in May 2026 to franchise its OS). Neither does "black-box" AI.\n\nThe winners combine AI speed with deterministic audit trails 👇\n`,
+        bodyHtml: `
+          <p>Private equity has poured over $50 billion into US accounting firms, 11 of the Top 30 are now PE-backed, yet <a href="https://insidepublicaccounting.com/2026/11/24/ipa-podcast-recap-where-pe-backed-and-independent-firms-gain-ground/" target="_blank" rel="noopener noreferrer">Inside Public Accounting data from November 2026</a> shows large PE-backed firms trailing independents on organic growth (4.4% vs. 5.9%) while absorbing ~20% staff turnover.</p>
+          <p>Contrast that with the <a href="https://www.journalofaccountancy.com/news/2026/dec/cas-revenue-continues-to-ascend-biennial-benchmark-survey-finds/" target="_blank" rel="noopener noreferrer">2026 AICPA/CPA.com CAS Benchmark Survey</a> published December 8, 2026: Client Advisory Services (CAS) practices posted 14% median growth, <strong>50% median margins</strong>, and <strong>$257,000 revenue per FTE</strong> among top performers. Firms that niche 80%+ of their book earn $27,900 per client compared to $8,900 for generalists.</p>
+          <h3>The Services Trap vs. The Accountability Gap</h3>
+          <p>Two 2026 case studies show the exact edges of this market:</p>
+          <ul>
+            <li><strong>You cannot scale pure human CAS:</strong> In May 2026, <a href="https://www.globenewswire.com/news-release/2026/05/19/3297849/0/en/numera-welcomes-decimal-s-direct-services-business-to-its-national-platform.html" target="_blank" rel="noopener noreferrer">Decimal sold its ~82-person direct bookkeeping arm to Numera</a> and kept 18 people to franchise its operating system. Even <a href="https://knowledgerllc.com/suspense-accounts-and-the-5-rule-perfecting-general-ledger-data/" target="_blank" rel="noopener noreferrer">KnowLedger's managed-service model</a>, automating 95% via rules and routing 5% to human suspense, faces software-first challengers like Truewind and SumIt.</li>
+            <li><strong>You cannot sell unverified AI either:</strong> On December 4, 2026, <a href="https://www.bpm.com/insights/professional-services-outlook-2027/" target="_blank" rel="noopener noreferrer">BPM's *Professional Services Outlook 2027*</a> put it in three words: <strong>"accountability for AI."</strong></li>
+          </ul>
+          <blockquote>CPAs do not get sued because an algorithm was 2% slower. They get sued when a number on a tax return or family-office balance sheet cannot be traced back to a source document.</blockquote>
+          <p>The winning formula for 2027 CAS isn't replacing accountants with a black box. It is giving a 10-person niched firm an AI-assisted OS where every automated entry carries an immutable source link, a reconciliation tie-out proof, and a human sign-off gate.</p>
+        `
+      },
+      {
+        id: 4,
+        slug: "browser-extensions-integration-layer",
+        category: "engineering",
+        categoryLabel: "AI Engineering",
+        readTime: "4 min read",
+        metric: "$0 Writes vs. $2.40/GB Egress",
+        title: "Browser Extensions as the New Integration Layer: Building Zero-Migration Overlays That Work on Day 1",
+        subtitle: "API read tollbooths and Plaid brokerage gaps are breaking traditional middleware. A lightweight Chrome companion captures truth at the edge and skips the migration.",
+        tags: ["Chrome Extension", "Open Banking", "Section 1033", "API Egress", "BookWing"],
+        linkedinPost: `Everyone wants to build a SaaS platform that forces customers to migrate off QuickBooks or their bank portal.\n\nMeanwhile, look at what happened to APIs in 2026:\n• Intuit CorePlus meters bulk API reads (up to $4,500/mo + overages), while writes stay $0\n• Xero retired rev-share for $2.40 AUD/GB data egress, while writes stay $0\n• JPMorgan charges Plaid per pull under the Section 1033 injunction\n• Plaid still drops check images, memos, and brokerage accounts\n\nResult? The smartest integration layer isn't another polling cron job. It's a Chrome extension sitting right in the browser.\n\nWhy zero-migration edge overlays win Day 1 👇\n`,
+        bodyHtml: `
+          <p>If you ask a small business owner or bookkeeper to migrate their accounting system, you have already lost six months to inertia. Yet if you build a traditional OAuth middleware app that polls their ledger every hour, you walk straight into two 2026 tollbooths.</p>
+          <h3>The Double Squeeze on Polling APIs</h3>
+          <ul>
+            <li><strong>Ledger Read Metering:</strong> Both <a href="https://help.developer.intuit.com/s/article/platform-service-fees" target="_blank" rel="noopener noreferrer">Intuit's CorePlus tier</a> (500K free reads/mo, then $300-$4,500/mo + overages) and <a href="https://developer.xero.com/pricing" target="_blank" rel="noopener noreferrer">Xero's March 2026 pricing</a> ($0-$1,445 AUD/mo plus $2.40 AUD/GB egress) charge you to <em>read</em> your customer's data, while keeping <strong>writes at $0</strong>.</li>
+            <li><strong>Bank Feed Blind Spots:</strong> With <a href="https://www.openbankingtracker.com/guides/section-1033-status" target="_blank" rel="noopener noreferrer">CFPB Section 1033 enjoined</a> and <a href="https://www.openbankingtracker.com/guides/open-banking-data-access-fees" target="_blank" rel="noopener noreferrer">JPMorgan charging aggregators per pull</a>, legacy <a href="https://central.xero.com/0/article/Connect-a-Plaid-bank-feed" target="_blank" rel="noopener noreferrer">Plaid-to-GL feeds</a> still drop check images, strip memos, and exclude investment/brokerage accounts entirely.</li>
+          </ul>
+          <h3>The Chrome Edge Pattern</h3>
+          <p>Look at why tools like <a href="https://fynops.com/chrome-extension/" target="_blank" rel="noopener noreferrer">FynOps for Chrome</a> and local-first browser statement parsers are surging: the human bookkeeper is <em>already logged into</em> QBO, Xero, Chase, and Schwab in Chrome. They can already see the check image, the vendor email in Gmail, and the brokerage PDF.</p>
+          <blockquote>A Manifest V3 Chrome extension side-panel turns the user's authenticated browser session into a zero-code, zero-migration capture layer, reading context locally at the edge and writing only clean, balanced entries into the ledger for $0.</blockquote>
+          <p>No IT ticket, no six-week data migration, no OAuth polling bill, and no dropped brokerage accounts. You deliver value in the first 90 seconds.</p>
+        `
+      },
+      {
+        id: 5,
+        slug: "why-40-percent-agentic-ai-fails",
+        category: "engineering",
+        categoryLabel: "AI Engineering",
+        readTime: "4 min read",
+        metric: ">40% Canceled by 2027 (Gartner)",
+        title: "Why 40% of Agentic AI Projects Will Fail by 2027 (And the Cross-Model Red-Team Loop That Keeps Yours Alive)",
+        subtitle: "AI coding agents just made the 'boring 80%' of software free. Here is how solo builders and small teams ship autonomous code without shipping silent bugs.",
+        tags: ["AI Agents", "CI/CD", "Red Teaming", "Vibe Coding", "Architecture"],
+        linkedinPost: `Gartner predicts >40% of agentic AI projects will be canceled by the end of 2027, not because models are dumb, but because teams ship without risk controls.\n\nAt the same time, McKinsey found 32% of orgs are already skipping SaaS buys to build custom tools with AI coding agents.\n\nHow do you stay on the right side of that curve?\n1. Let AI build the "boring 80%" (CRUD, glue, UI)\n2. Lock money & tenant logic behind deterministic tests\n3. Use one model to build and a second model to red-team\n\nOur playbook for running a multi-agent coding fleet without breaking prod 👇\n`,
+        bodyHtml: `
+          <p>We are living through a weird split-screen moment in software. On one side, <a href="https://www.amitechgrp.com/blog/buy-vs-build-with-ai" target="_blank" rel="noopener noreferrer">McKinsey's 2026 State of AI survey</a> reports that 32% of organizations already skipped buying a commercial SaaS product because AI coding agents let them build an internal alternative. On the other side, <a href="https://www.agno.com/blog/build-vs-buy-for-ai-agents" target="_blank" rel="noopener noreferrer">Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027</a> due to escalating costs and inadequate risk controls.</p>
+          <p>Why do both headlines happen at the same time? <a href="https://baseblocks.tech/blog-posts/build-vs-buy-fintech" target="_blank" rel="noopener noreferrer">Baseblocks nailed the asymmetry in October 2026</a>: AI coding tools slash the cost of building the <strong>"boring 80%"</strong> (CRUD forms, integration glue, admin dashboards), while the cost of getting genuinely hard domain invariants right did not drop at all.</p>
+          <h3>The Cross-Model Red-Team Loop</h3>
+          <p>When you run multiple coding agents on a real financial codebase, "vibe coding" dies the first time an agent silently drops a tenant check or posts an unbalanced journal entry. Borrowing from <a href="https://developer.vonage.com/en/blog/beyond-vibe-coding-best-practices-2026" target="_blank" rel="noopener noreferrer">Vonage's 2026 engineering playbook</a> and <a href="https://www.confident-ai.com/knowledge-base/compare/best-ci-cd-tools-testing-ai-agents-before-production-2026" target="_blank" rel="noopener noreferrer">Confident AI's CI/CD trace gates</a>, here is the loop that actually holds:</p>
+          <ul>
+            <li><strong>One Task, One Small Diff:</strong> Keep agent PRs surgical. Large multi-file diffs hide subtle logic regressions.</li>
+            <li><strong>Cross-Model Adversarial Review:</strong> Never let the same model grade its own homework on critical paths. Have one agent implement the feature, and a second model write adversarial tests (unbalanced splits, cross-tenant IDOR, duplicate webhook replays).</li>
+            <li><strong>Human Gate on Money &amp; Lifecycle:</strong> Any PR touching schema migrations, row-level security, period locks, or money movement requires deterministic green CI <em>plus</em> manual human verification.</li>
+          </ul>
+          <blockquote>AI makes you 5x faster at writing the scaffolding, so you can spend your saved energy on the 20% of invariants that keep customers out of audit trouble.</blockquote>
+        `
+      },
+      {
+        id: 6,
+        slug: "two-way-translation-mbti-cpas",
+        category: "psychology",
+        categoryLabel: "Human & Org Psych",
+        readTime: "4 min read",
+        metric: "Intuition (N) ↔ Sensing (S)",
+        title: "Two-Way Translation: Bridging MBTI Cognitive-Function Gaps Between AI Engineers and Traditional CPAs",
+        subtitle: "Most AI demos fail in accounting firms because N-type builders pitch 'the future' to S-type controllers who need to see Tuesday's bank tie-out.",
+        tags: ["MBTI", "CPAs", "Product Design", "MCP", "Communication"],
+        linkedinPost: `Ever watch an AI engineer demo a product to a veteran Controller?\n\nEngineer (high Intuition): "It's an agentic multi-entity fabric with a 38-tool MCP!"\nController (high Sensing): "Cool. Does October's Chase statement tie to the penny, and can I see the PDF?"\n\nThey aren't disagreeing on value. They are speaking different cognitive languages.\n\nIf you build AI for finance, your UI, and your pitch, has to act as a two-way translator between abstract architecture and concrete proof 👇\n`,
+        bodyHtml: `
+          <p>Put an AI systems engineer and a 20-year CPA in the same room and watch the communication misfire happen in slow motion. The engineer talks in abstractions, agent loops, semantic embeddings, and <a href="https://deepledger.ai/blog/quickbooks-mcp-guide" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP) connectors</a>. The CPA stares back and asks one question: <em>"Where is the reconciliation tie-out for October?"</em></p>
+          <p>In <a href="https://psychology.com/tests/16-personalities-and-enneagram" target="_blank" rel="noopener noreferrer">Myers-Briggs (MBTI) cognitive-function terms</a>, this is the classic <strong>Intuition (N) vs. Sensing (S)</strong> and <strong>Concept vs. Concrete Proof</strong> divide:</p>
+          <ul>
+            <li><strong>High-Intuition Builders</strong> trust patterns, trajectories, and what a system <em>could</em> automate at scale. They get bored explaining individual edge cases.</li>
+            <li><strong>High-Sensing Accountants</strong> trust tangible, observable, verifiable reality, source documents, exact pennies, historical precedents, and repeatable checklists.</li>
+          </ul>
+          <h3>How to Build a Two-Way Translator Into Your Product</h3>
+          <p>You don't fix this by lecturing CPAs on why AI is the future. You fix it by letting your interface speak <strong>Sensing</strong> on the surface while running <strong>Intuition</strong> underneath:</p>
+          <ul>
+            <li><strong>Show the Evidence Next to the Answer:</strong> Just as <a href="https://ffnews.com/news/digits-launches-the-first-ledger-harnessed-agents-for-smb-accounting-955f150b" target="_blank" rel="noopener noreferrer">Digits AGL</a> pairs ledger-harnessed agents with explicit audit trails, every AI categorization needs a one-click receipt, statement line, and confidence badge.</li>
+            <li><strong>Demo With Real Dirty Books:</strong> Never show a synthetic "Acme Corp" pitch deck to a Controller. Show them a messy real-world entity with an open suspense item and watch it tie out cleanly.</li>
+          </ul>
+          <blockquote>When an AI tool gives a Sensing buyer concrete, penny-accurate proof on the first screen, they will happily let your Intuitive architecture run the back end.</blockquote>
+        `
+      },
+      {
+        id: 7,
+        slug: "elephant-rider-and-controller",
+        category: "psychology",
+        categoryLabel: "Human & Org Psych",
+        readTime: "4 min read",
+        metric: "6 Moral Foundations",
+        title: "The Elephant, the Rider, and the Controller: Using Jonathan Haidt's Moral Foundations to Disarm AI Resistance in Finance",
+        subtitle: "Finance teams don't reject AI out of stubbornness. They reject it because unverified automation triggers Authority, Loyalty, and Sanctity alarms.",
+        tags: ["Jonathan Haidt", "The Righteous Mind", "Change Management", "AI Trust"],
+        linkedinPost: `Why do smart finance leaders nod at your AI ROI math, and then never log in?\n\nJonathan Haidt's *The Righteous Mind* explains it in two words: Elephant & Rider.\n\nYour ROI spreadsheet talks to the rational Rider. Meanwhile, the emotional Elephant is screaming because your "autonomous" bot just violated two Moral Foundations CPAs hold sacred:\n• Authority (who approved this journal entry?)\n• Sanctity (can a black box mutate closed books?)\n\nPersuade the Elephant first, and the Rider will sign the contract 👇\n`,
+        bodyHtml: `
+          <p>In <a href="https://en.wikipedia.org/wiki/The_Righteous_Mind" target="_blank" rel="noopener noreferrer">*The Righteous Mind*</a>, social psychologist Jonathan Haidt compares the human mind to a tiny rational <strong>Rider</strong> perched on top of a six-ton emotional <strong>Elephant</strong>. When the Elephant leans one way, the Rider's job isn't to steer, it is to invent a polite post-hoc justification for why the Elephant was right.</p>
+          <p>AI vendors pitch the Rider with speed and cost savings. Then they wonder why Controllers ghost them. It's because Haidt's <a href="https://cct.biola.edu/riding-moral-elephant-review-jonathan-haidts-righteous-mind/" target="_blank" rel="noopener noreferrer">six Moral Foundations</a>, Care/Harm, Fairness/Cheating, Liberty/Oppression, Loyalty/Betrayal, Authority/Subversion, and Sanctity/Degradation, are wired differently in fiduciary professions:</p>
+          <ul>
+            <li><strong>Sanctity / Degradation:</strong> To an accountant, a closed period is sacred ground. An AI that can silently overwrite historical entries feels like desecration, not "efficiency."</li>
+            <li><strong>Authority / Subversion:</strong> Finance runs on chain-of-command sign-offs. An agent that posts to the GL without an explicit human approval gate feels subversive.</li>
+            <li><strong>Loyalty / Betrayal:</strong> Telling a CPA firm that AI "replaces bookkeepers" triggers immediate tribal defense of their team and clients.</li>
+          </ul>
+          <h3>Speaking to the Finance Elephant</h3>
+          <p>Notice how <a href="https://www.bpm.com/insights/professional-services-outlook-2027/" target="_blank" rel="noopener noreferrer">BPM's *Outlook 2027*</a> framed the winning theme: <strong>"accountability for AI."</strong> Build immutable period locks (honoring Sanctity), role-based approval queues (honoring Authority), and position AI as the junior associate that preps workpapers for the partner (honoring Loyalty). Calm the Elephant, and the Rider will happily approve the budget.</p>
+        `
+      },
+      {
+        id: 8,
+        slug: "enneagram-of-software-adoption",
+        category: "psychology",
+        categoryLabel: "Human & Org Psych",
+        readTime: "4 min read",
+        metric: "Head (6) · Gut (1) · Heart (3)",
+        title: "The Enneagram of Software Adoption: Designing AI Workflows for Type 6 Risk-Spotters and Type 1 Perfectionists",
+        subtitle: "Tech founders build for Type 7 Enthusiasts and Type 3 Achievers. Accounting and compliance are run by Type 6s and Type 1s, here is how to design for them.",
+        tags: ["Enneagram", "UX Design", "Adoption", "Risk Controls"],
+        linkedinPost: `Most AI software is built by Type 7s ("look at all these possibilities!") and marketed by Type 3s ("ship 10x faster!").\n\nThen it lands on the desk of a Type 6 Controller (whose core fear is being blindsided by risk) and a Type 1 CPA (whose core desire is getting every detail right).\n\nWhat delights a 7 terrifies a 6.\n\nIf you want real adoption in high-stakes workflows, stop hiding the guardrails, make the safety net the hero of the UI 👇\n`,
+        bodyHtml: `
+          <p>The <a href="https://pigment.is/blogs/blogs/enneagram-personality-profile" target="_blank" rel="noopener noreferrer">Enneagram</a> maps nine personality patterns around one thing: what a person fundamentally fears and desires under pressure. You don't need a personality test to see this play out in every software rollout.</p>
+          <p>Startup founders overwhelmingly skew toward <strong>Type 7 (The Enthusiast)</strong>, energized by options and speed, or <strong>Type 3 (The Achiever)</strong>, driven by visible wins. So they build products with "auto-magic" buttons that hide the messy details.</p>
+          <p>Then they try to sell that product to finance, HR, and legal teams, departments disproportionately anchored by:</p>
+          <ul>
+            <li><strong>Type 6 (The Loyalist / Risk-Spotter):</strong> Driven by security and spotting what could break <em>before</em> it breaks. Black-box automation triggers immediate suspicion: <em>"What happens when the bank feed duplicates?"</em></li>
+            <li><strong>Type 1 (The Reformer / Perfectionist):</strong> Driven by standards, accuracy, and avoiding fault. Sloppy UI copy or unverified AI guesses destroy their trust in thirty seconds.</li>
+          </ul>
+          <h3>Designing for 6s and 1s Without Slowing Down 3s and 7s</h3>
+          <p>Borrowing from <a href="https://developer.vonage.com/en/blog/beyond-vibe-coding-best-practices-2026" target="_blank" rel="noopener noreferrer">high-rigor engineering workflows</a>, you win all four types with one clean pattern: <strong>staged verification</strong>. Give the Type 3/7 founder a one-click batch run, and give the Type 6/1 reviewer an explicit staging queue showing exact diffs, duplicate checks, and rollback buttons before anything commits to the ledger.</p>
+        `
+      },
+      {
+        id: 9,
+        slug: "predictable-success-ai-pitch",
+        category: "psychology",
+        categoryLabel: "Human & Org Psych",
+        readTime: "4 min read",
+        metric: "V-O-P-S Lifecycle Fit",
+        title: "Visionaries, Operators, Processors, Synergists: Why AI Tools Fail When You Pitch the Wrong Predictable Success Stage",
+        subtitle: "Selling a Processor-grade governance platform to an Early Struggle startup, or a Visionary toy to a Treadmill enterprise, kills deals before the second call.",
+        tags: ["Predictable Success", "Sales Strategy", "VOPS", "Organizational Design"],
+        linkedinPost: `Les McKeown's Predictable Success model explains 80% of "we loved the demo, let's revisit next quarter" rejections.\n\nEvery org moves through 7 lifecycle stages driven by 4 styles:\n• Visionary (the spark)\n• Operator (the hustle)\n• Processor (the system)\n• Synergist (the integrator)\n\nPitching an Operator-style "move fast" AI tool to a Processor-heavy bank or CPA firm triggers antibodies. Pitching heavy governance to a 3-person startup puts them to sleep.\n\nHow to match your AI pitch to the buyer's exact lifecycle stage 👇\n`,
+        bodyHtml: `
+          <p>In <a href="https://www.scalearchitects.com/blog/the-7-stages-of-the-corporate-lifecycle/" target="_blank" rel="noopener noreferrer">Les McKeown's Predictable Success model</a>, organizations don't fail because they lack talent, they stall because their leadership mix doesn't match their lifecycle stage. McKeown breaks every team into four styles: <a href="https://medium.com/do-book-company/whats-your-leadership-style-fdc8bad45fe0" target="_blank" rel="noopener noreferrer"><strong>Visionary, Operator, Processor, and Synergist</strong></a>.</p>
+          <p>That single framework explains why <a href="https://www.amitechgrp.com/blog/buy-vs-build-with-ai" target="_blank" rel="noopener noreferrer">35% of active builders in Retool's 2026 report</a> are ripping out off-the-shelf SaaS while enterprise buyers stall on AI pilots:</p>
+          <ul>
+            <li><strong>Fun &amp; Whitewater (Visionary + Operator):</strong> A 5-to-25 person firm drowning in growth chaos doesn't want a six-month ERP implementation. They want an <strong>Operator wedge</strong>, zero-migration onboarding that clears Friday's backlog in ten minutes.</li>
+            <li><strong>Predictable Success → Treadmill (Processor-Heavy):</strong> A $50M+ CPA firm or regional bank is governed by <strong>Processors</strong>. If you pitch "disrupt your stack," they hear risk. Pitch <strong>Processor certainty</strong>: RBAC, audit logs, and balance-sheet control.</li>
+            <li><strong>The Synergist Wedge:</strong> The rarest and highest-value buyer is the <strong>Synergist</strong>, someone who bridges Visionary speed with Processor rigor.</li>
+          </ul>
+          <blockquote>Before you open your slide deck, diagnose whether the person across the table is fighting for survival (Operator), fighting for order (Processor), or trying to balance both (Synergist), and show only the slice of your product that solves their stage.</blockquote>
+        `
+      }
+    ];
+
+    const state = {
+      category: 'all',
+      search: '',
+      activeArticleId: null,
+      baseUrl: 'https://shipitwithai.heartofcolumbus.shop/articles/'
+    };
+
+    const baseUrlInput = document.getElementById('baseUrlInput');
+    const searchInput = document.getElementById('searchInput');
+    const articlesGrid = document.getElementById('articlesGrid');
+    const emptyState = document.getElementById('emptyState');
+    const libraryView = document.getElementById('libraryView');
+    const readerView = document.getElementById('readerView');
+    const toastEl = document.getElementById('toast');
+
+    baseUrlInput.value = state.baseUrl;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('Copy was rejected');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Copy failed. Select text manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getCanonicalUrl(article) {
+      const cleanBase = (state.baseUrl || 'https://shipitwithai.heartofcolumbus.shop/articles/').replace(/\/+$/, '') + '/';
+      return cleanBase + article.slug + '/';
+    }
+
+    function getLinkedInIntentUrl(article) {
+      return 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(getCanonicalUrl(article));
+    }
+
+    function getFilteredArticles() {
+      const q = state.search.trim().toLowerCase();
+      return ARTICLES.filter(a => {
+        const catMatch = state.category === 'all' || a.category === state.category;
+        if (!catMatch) return false;
+        if (!q) return true;
+        return (
+          a.title.toLowerCase().includes(q) ||
+          a.subtitle.toLowerCase().includes(q) ||
+          a.metric.toLowerCase().includes(q) ||
+          a.tags.some(t => t.toLowerCase().includes(q)) ||
+          a.bodyHtml.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredArticles();
+      if (list.length === 0) {
+        articlesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+      articlesGrid.innerHTML = list.map(a => {
+        const badgeColor = a.category === 'fintech'
+          ? 'bg-blue-50 text-blue-700'
+          : a.category === 'engineering'
+          ? 'bg-violet-50 text-violet-700'
+          : 'bg-amber-50 text-amber-800';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${badgeColor}">${a.categoryLabel}</span>
+                <span class="text-[11px] text-slate-400 font-medium">${a.readTime}</span>
+              </div>
+              <h2 class="text-base font-bold text-slate-900 leading-snug mb-2">${a.title}</h2>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">${a.subtitle}</p>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 rounded-lg px-2.5 py-1 mb-4 truncate">${a.metric}</div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-read-id="${a.id}"
+                        class="read-btn flex-1 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                  Read &amp; Prep Post
+                </button>
+                <a href="${getLinkedInIntentUrl(a)}" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-2 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold transition-colors">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openArticle(id, updateUrl = true) {
+      const idx = ARTICLES.findIndex(a => a.id === id);
+      if (idx === -1) return;
+      state.activeArticleId = id;
+      const a = ARTICLES[idx];
+      document.getElementById('projectionTopicLink').href = `/demos/projection-dashboard/?topic=${encodeURIComponent(a.slug)}`;
+      document.getElementById('briefTopicLink').href = `/?topic=${encodeURIComponent(a.slug)}#project-brief`;
+      document.title = `${a.title} | Ship It With AI`;
+      document.querySelector('meta[property="og:title"]').content = a.title;
+      document.querySelector('meta[property="og:description"]').content = a.subtitle;
+      document.querySelector('meta[property="og:url"]').content = getCanonicalUrl(a);
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('article');
+        url.hash = a.slug;
+        history.pushState(null, '', url);
+      }
+
+      document.getElementById('readerCategory').textContent = a.categoryLabel;
+      document.getElementById('readerReadTime').textContent = a.readTime;
+      document.getElementById('readerMetricBadge').textContent = a.metric;
+      document.getElementById('readerTitle').textContent = a.title;
+      document.getElementById('readerSubtitle').textContent = a.subtitle;
+      document.getElementById('readerBody').innerHTML = a.bodyHtml;
+
+      updateShareSidebar(a);
+
+      document.getElementById('prevArticleBtn').disabled = idx === 0;
+      document.getElementById('prevArticleBtn').classList.toggle('opacity-40', idx === 0);
+      document.getElementById('nextArticleBtn').disabled = idx === ARTICLES.length - 1;
+      document.getElementById('nextArticleBtn').classList.toggle('opacity-40', idx === ARTICLES.length - 1);
+
+      libraryView.classList.add('hidden');
+      readerView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateShareSidebar(a) {
+      const url = getCanonicalUrl(a);
+      document.getElementById('shareUrlPreview').textContent = url;
+      document.getElementById('linkedinIntentBtn').href = getLinkedInIntentUrl(a);
+      const postBox = document.getElementById('linkedinPostText');
+      postBox.value = `${a.linkedinPost}${url}\n\n#ShipItWithAI #Fintech #AI #Accounting`;
+      document.getElementById('postCharCount').textContent = `${postBox.value.length} chars`;
+    }
+
+    function htmlToMarkdown(a) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = a.bodyHtml;
+      function renderMarkdownNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+        if (node.nodeType !== Node.ELEMENT_NODE || ['SCRIPT', 'STYLE'].includes(node.tagName)) return '';
+        if (node.tagName === 'BR') return '\n';
+        const content = [...node.childNodes].map(renderMarkdownNode).join('');
+        if (node.tagName === 'A') {
+          const href = node.getAttribute('href');
+          return href ? `[${content}](${href})` : content;
+        }
+        if (node.tagName === 'STRONG' || node.tagName === 'B') return `**${content}**`;
+        if (node.tagName === 'EM' || node.tagName === 'I') return `*${content}*`;
+        return content;
+      }
+      let md = `# ${a.title}\n\n> ${a.subtitle}\n\n**Canonical URL:** ${getCanonicalUrl(a)}\n\n`;
+      tmp.childNodes.forEach(node => {
+        if (node.nodeType !== 1) return;
+        const tag = node.tagName.toLowerCase();
+        const text = renderMarkdownNode(node).trim();
+        if (tag === 'h3') md += `## ${text}\n\n`;
+        else if (tag === 'blockquote') md += `> ${text}\n\n`;
+        else if (tag === 'ul') {
+          node.querySelectorAll('li').forEach(li => {
+            const liText = renderMarkdownNode(li).trim();
+            md += `- ${liText}\n`;
+          });
+          md += '\n';
+        } else {
+          md += `${text}\n\n`;
+        }
+      });
+      md += `---\n\n### LinkedIn Companion Post\n\n${a.linkedinPost}${getCanonicalUrl(a)}\n\n#ShipItWithAI #Fintech #AI #Accounting\n`;
+      return md;
+    }
+
+    // Event Listeners
+    articlesGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.read-btn');
+      if (btn) openArticle(Number(btn.dataset.readId));
+    });
+
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        const active = b.dataset.category === state.category;
+        b.className = active
+          ? 'cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors'
+          : 'cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors';
+      });
+      renderGrid();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    baseUrlInput.addEventListener('input', (e) => {
+      const input = e.target.value.trim();
+      if (!input) {
+        state.baseUrl = 'https://shipitwithai.heartofcolumbus.shop/articles/';
+      } else {
+        try {
+          const parsed = new URL(input);
+          if (!['http:', 'https:'].includes(parsed.protocol) || parsed.search || parsed.hash) throw new Error('Invalid URL');
+          state.baseUrl = parsed.href;
+          e.target.setCustomValidity('');
+        } catch {
+          e.target.setCustomValidity('Enter an HTTP or HTTPS base URL without a query or fragment.');
+          e.target.reportValidity();
+          return;
+        }
+      }
+      e.target.setCustomValidity('');
+      renderGrid();
+      if (state.activeArticleId) {
+        const a = ARTICLES.find(x => x.id === state.activeArticleId);
+        if (a) updateShareSidebar(a);
+      }
+    });
+
+    document.getElementById('backToLibraryBtn').addEventListener('click', () => {
+      readerView.classList.add('hidden');
+      libraryView.classList.remove('hidden');
+      state.activeArticleId = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('article');
+      url.hash = '';
+      history.pushState(null, '', url);
+      syncFromUrl();
+    });
+
+    document.getElementById('prevArticleBtn').addEventListener('click', () => {
+      const idx = ARTICLES.findIndex(a => a.id === state.activeArticleId);
+      if (idx > 0) openArticle(ARTICLES[idx - 1].id);
+    });
+
+    document.getElementById('nextArticleBtn').addEventListener('click', () => {
+      const idx = ARTICLES.findIndex(a => a.id === state.activeArticleId);
+      if (idx >= 0 && idx < ARTICLES.length - 1) openArticle(ARTICLES[idx + 1].id);
+    });
+
+    document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+      const a = ARTICLES.find(x => x.id === state.activeArticleId);
+      if (a) copyText(getCanonicalUrl(a), 'Canonical URL copied!');
+    });
+
+    document.getElementById('copyLinkedinPostBtn').addEventListener('click', () => {
+      const txt = document.getElementById('linkedinPostText').value;
+      copyText(txt, 'LinkedIn post copied to clipboard!');
+    });
+
+    document.getElementById('linkedinPostText').addEventListener('input', (e) => {
+      document.getElementById('postCharCount').textContent = `${e.target.value.length} chars`;
+    });
+
+    document.getElementById('copyArticleMdBtn').addEventListener('click', () => {
+      const a = ARTICLES.find(x => x.id === state.activeArticleId);
+      if (a) copyText(htmlToMarkdown(a), 'Article Markdown copied!');
+    });
+
+    document.getElementById('exportAllBtn').addEventListener('click', () => {
+      const bundle = ARTICLES.map(a => htmlToMarkdown(a)).join('\n\n========================================\n\n');
+      const blob = new Blob([bundle], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ship-it-with-ai-9-articles-bundle.md';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded all 9 articles + LinkedIn posts (.md)');
+    });
+
+    function syncFromUrl() {
+      const url = new URL(window.location.href);
+      const slug = url.searchParams.get('article') || url.hash.slice(1);
+      const article = ARTICLES.find(a => a.slug === slug);
+      if (article) {
+        openArticle(article.id, false);
+      } else {
+        state.activeArticleId = null;
+        document.title = 'Editorial Library and LinkedIn Share Studio | Ship It With AI';
+        document.querySelector('meta[property="og:title"]').content = document.title;
+        document.querySelector('meta[property="og:description"]').content = 'Nine essays on fintech, AI engineering and organizational psychology.';
+        document.querySelector('meta[property="og:url"]').content = 'https://shipitwithai.heartofcolumbus.shop/articles/';
+        readerView.classList.add('hidden');
+        libraryView.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    renderGrid();
+    syncFromUrl();
+  </script>
+</body>
+</html>

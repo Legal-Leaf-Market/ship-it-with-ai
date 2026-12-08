@@ -36,12 +36,12 @@
 <header class="top">
   <div class="wrap">
     <a class="mark" href="/"><i aria-hidden="true"></i>Ship It With AI</a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/demos/" aria-current="page">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/">Articles</a><a href="/demos/" aria-current="page">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
     <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Menu</button>
   </div>
   <dialog id="site-menu" aria-labelledby="menu-title">
     <div class="drawer-top"><h2 id="menu-title">Menu</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
-    <nav class="drawer-nav" aria-label="Mobile navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/demos/" aria-current="page">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+    <nav class="drawer-nav" aria-label="Mobile navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/">Articles</a><a href="/demos/" aria-current="page">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
   </dialog>
 </header>
 <main id="main">
@@ -54,6 +54,7 @@
 </section>
 <section class="wrap demo-section" aria-label="Projection dashboard">
   <div class="demo-panel">
+    <p id="dashboard-topic-context" class="dashboard-topic-context" role="status" hidden></p>
     <iframe class="dash-frame" src="https://starlit-lamington-c88809.netlify.app/" title="Projection dashboard" loading="lazy" referrerpolicy="no-referrer"></iframe>
     <div class="dash-actions">
       <a class="pick" href="https://starlit-lamington-c88809.netlify.app/" target="_blank" rel="noopener noreferrer">Open the dashboard in its own tab</a>
@@ -62,6 +63,15 @@
   </div>
 </section>
 </main>
+<script type="module">
+  import { ARTICLE_TOPICS } from '/assets/article-topics.js';
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (Object.hasOwn(ARTICLE_TOPICS, topic)) {
+    const context = document.getElementById('dashboard-topic-context');
+    context.textContent = `Article starting point: ${ARTICLE_TOPICS[topic].title}. Explore the sample dashboard with this in mind.`;
+    context.hidden = false;
+  }
+</script>
 
 <footer>
   <div class="wrap footer-grid">

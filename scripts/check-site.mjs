@@ -19,6 +19,29 @@ const exists = p => {
   return [f, f + '.html', path.join(f, 'index.html')].some(x => fs.existsSync(x) && fs.statSync(x).isFile());
 };
 
+const visibleText = html => {
+  const excluded = new Set(['script', 'style', 'pre']);
+  let hiddenDepth = 0;
+  let text = '';
+
+  for (const part of html.split(/(<[^>]*>)/g)) {
+    if (!part.startsWith('<')) {
+      if (hiddenDepth === 0) text += part + ' ';
+      continue;
+    }
+
+    const tag = part.match(/^<\/?([a-zA-Z0-9]+)/)?.[1]?.toLowerCase();
+    if (!tag || !excluded.has(tag)) continue;
+    if (/^<\//.test(part)) {
+      hiddenDepth = Math.max(0, hiddenDepth - 1);
+    } else if (!/\/>$/.test(part)) {
+      hiddenDepth += 1;
+    }
+  }
+
+  return text.replace(/<[^>]+>/g, ' ');
+};
+
 const titles = new Map(), descs = new Map(), indexable = [];
 for (const f of pages) {
   const html = fs.readFileSync(f, 'utf8');
@@ -42,7 +65,7 @@ for (const f of pages) {
     try { JSON.parse(m[1]); } catch (e) { fail(rel, 'JSON-LD does not parse: ' + e.message); }
   }
   // Visible text: no em dash or en dash (repo rule 2).
-  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
+  const text = visibleText(html);
   if (/[–—]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
   if (/\s-\s/.test(text)) fail(rel, 'spaced hyphen in visible text');
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) fail(rel, `broken link ${m[1]}`);

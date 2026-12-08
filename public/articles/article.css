@@ -1,0 +1,10 @@
+.static-article { max-width: 860px; }
+.article-prose p, .article-prose ul, .article-prose blockquote { margin: 0 0 1.15rem; }
+.article-prose h3 { margin: 1.75rem 0 .6rem; }
+.article-prose li { margin-bottom: .45rem; }
+.article-prose a { color: var(--rust); text-decoration: underline; }
+.article-prose blockquote { border-left: 4px solid var(--rust); background: var(--paper-2); padding: 1rem; }
+.static-topic-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.static-topic-actions h2 { flex-basis: 100%; font-size: 2rem; }
+.static-topic-actions a:not(.btn) { color: var(--rust); font-weight: 700; }
+.dashboard-topic-context { padding: 12px; margin-bottom: 12px; border-left: 4px solid var(--orange); background: var(--paper-2); }
