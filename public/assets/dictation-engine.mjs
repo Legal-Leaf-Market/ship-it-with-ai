@@ -496,9 +496,18 @@ export class DictationEngine {
     const duration = this.durationMs;
     this.accumulatedDuration = duration;
     this.activeSince = undefined;
-    await this.saveMetadata('recoverable', duration);
-    if (this.recorder?.state !== 'inactive') this.recorder.stop();
-    this.stopTracks();
+    try {
+      if (this.recorder?.state !== 'inactive') {
+        const recorder = this.recorder;
+        const stopped = new Promise(resolve => recorder.addEventListener('stop', resolve, { once: true }));
+        recorder.stop();
+        await stopped;
+      }
+      await this.pendingWrites;
+      await this.saveMetadata('recoverable', duration);
+    } finally {
+      this.stopTracks();
+    }
   }
 
   stopTracks() {
