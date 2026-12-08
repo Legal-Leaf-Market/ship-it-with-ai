@@ -99,6 +99,7 @@ function makeBrief() {
     ['Who uses it', 'users'],
     ['Constraints', 'limits'],
     ['Timing', 'timing'],
+    ['Spoken context', 'voice-notes'],
   ];
   return ['Project brief', paths[route].label, ...entries.flatMap(([label, name]) => {
     const value = values.get(name).trim();
