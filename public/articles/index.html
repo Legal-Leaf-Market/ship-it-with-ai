@@ -664,16 +664,29 @@
     function htmlToMarkdown(a) {
       const tmp = document.createElement('div');
       tmp.innerHTML = a.bodyHtml;
+      function renderMarkdownNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+        if (node.nodeType !== Node.ELEMENT_NODE || ['SCRIPT', 'STYLE'].includes(node.tagName)) return '';
+        if (node.tagName === 'BR') return '\n';
+        const content = [...node.childNodes].map(renderMarkdownNode).join('');
+        if (node.tagName === 'A') {
+          const href = node.getAttribute('href');
+          return href ? `[${content}](${href})` : content;
+        }
+        if (node.tagName === 'STRONG' || node.tagName === 'B') return `**${content}**`;
+        if (node.tagName === 'EM' || node.tagName === 'I') return `*${content}*`;
+        return content;
+      }
       let md = `# ${a.title}\n\n> ${a.subtitle}\n\n**Canonical URL:** ${getCanonicalUrl(a)}\n\n`;
       tmp.childNodes.forEach(node => {
         if (node.nodeType !== 1) return;
         const tag = node.tagName.toLowerCase();
-        const text = node.textContent.trim();
+        const text = renderMarkdownNode(node).trim();
         if (tag === 'h3') md += `## ${text}\n\n`;
         else if (tag === 'blockquote') md += `> ${text}\n\n`;
         else if (tag === 'ul') {
           node.querySelectorAll('li').forEach(li => {
-            const liText = li.textContent.trim();
+            const liText = renderMarkdownNode(li).trim();
             md += `- ${liText}\n`;
           });
           md += '\n';
