@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Extensions as the New Integration Layer: Building Zero-Migration Overlays That Work on Day 1 | Ship It With AI</title>
+<meta name="description" content="API read tollbooths and Plaid brokerage gaps are breaking traditional middleware. A lightweight Chrome companion captures truth at the edge and skips the migration.">
+<link rel="canonical" href="https://shipitwithai.heartofcolumbus.shop/articles/browser-extensions-integration-layer/">
+<meta property="og:site_name" content="Ship It With AI">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Browser Extensions as the New Integration Layer: Building Zero-Migration Overlays That Work on Day 1 | Ship It With AI">
+<meta property="og:description" content="API read tollbooths and Plaid brokerage gaps are breaking traditional middleware. A lightweight Chrome companion captures truth at the edge and skips the migration.">
+<meta property="og:url" content="https://shipitwithai.heartofcolumbus.shop/articles/browser-extensions-integration-layer/">
+<meta property="og:image" content="https://shipitwithai.heartofcolumbus.shop/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=IBM+Plex+Mono:wght@500&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/learn.css">
+<link rel="stylesheet" href="/articles/article.css">
+<script src="/assets/menu.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Browser Extensions as the New Integration Layer: Building Zero-Migration Overlays That Work on Day 1","description":"API read tollbooths and Plaid brokerage gaps are breaking traditional middleware. A lightweight Chrome companion captures truth at the edge and skips the migration.","mainEntityOfPage":"https://shipitwithai.heartofcolumbus.shop/articles/browser-extensions-integration-layer/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/"><i aria-hidden="true"></i>Ship It With AI</a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/" aria-current="page">Articles</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+    <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Menu</button>
+  </div>
+  <dialog id="site-menu" aria-labelledby="menu-title">
+    <div class="drawer-top"><h2 id="menu-title">Menu</h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+    <nav class="drawer-nav" aria-label="Mobile navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a><a href="/tutorials/">Tutorials</a><a href="/articles/" aria-current="page">Articles</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops</a><a class="cta" href="/free-prototype/">Free prototype</a></nav>
+  </dialog>
+</header>
+<main id="main">
+<section class="dark page-intro"><div class="wrap">
+<a class="back-link" href="/articles/">All articles</a>
+<p class="eyebrow">AI Engineering · 4 min read</p>
+<h1>Browser Extensions as the New Integration Layer: Building Zero-Migration Overlays That Work on Day 1</h1>
+<p class="lede">API read tollbooths and Plaid brokerage gaps are breaking traditional middleware. A lightweight Chrome companion captures truth at the edge and skips the migration.</p>
+</div></section>
+<section><div class="wrap static-article">
+<article class="article-prose">
+          <p>If you ask a small business owner or bookkeeper to migrate their accounting system, you have already lost six months to inertia. Yet if you build a traditional OAuth middleware app that polls their ledger every hour, you walk straight into two 2026 tollbooths.</p>
+          <h3>The Double Squeeze on Polling APIs</h3>
+          <ul>
+            <li><strong>Ledger Read Metering:</strong> Both <a href="https://help.developer.intuit.com/s/article/platform-service-fees" target="_blank" rel="noopener noreferrer">Intuit's CorePlus tier</a> (500K free reads/mo, then $300-$4,500/mo + overages) and <a href="https://developer.xero.com/pricing" target="_blank" rel="noopener noreferrer">Xero's March 2026 pricing</a> ($0-$1,445 AUD/mo plus $2.40 AUD/GB egress) charge you to <em>read</em> your customer's data, while keeping <strong>writes at $0</strong>.</li>
+            <li><strong>Bank Feed Blind Spots:</strong> With <a href="https://www.openbankingtracker.com/guides/section-1033-status" target="_blank" rel="noopener noreferrer">CFPB Section 1033 enjoined</a> and <a href="https://www.openbankingtracker.com/guides/open-banking-data-access-fees" target="_blank" rel="noopener noreferrer">JPMorgan charging aggregators per pull</a>, legacy <a href="https://central.xero.com/0/article/Connect-a-Plaid-bank-feed" target="_blank" rel="noopener noreferrer">Plaid-to-GL feeds</a> still drop check images, strip memos, and exclude investment/brokerage accounts entirely.</li>
+          </ul>
+          <h3>The Chrome Edge Pattern</h3>
+          <p>Look at why tools like <a href="https://fynops.com/chrome-extension/" target="_blank" rel="noopener noreferrer">FynOps for Chrome</a> and local-first browser statement parsers are surging: the human bookkeeper is <em>already logged into</em> QBO, Xero, Chase, and Schwab in Chrome. They can already see the check image, the vendor email in Gmail, and the brokerage PDF.</p>
+          <blockquote>A Manifest V3 Chrome extension side-panel turns the user's authenticated browser session into a zero-code, zero-migration capture layer, reading context locally at the edge and writing only clean, balanced entries into the ledger for $0.</blockquote>
+          <p>No IT ticket, no six-week data migration, no OAuth polling bill, and no dropped brokerage accounts. You deliver value in the first 90 seconds.</p>
+        </article>
+<p><a class="btn" href="/articles/#browser-extensions-integration-layer">Open LinkedIn Share Studio</a></p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-mark">Ship It With AI</p>
+      <p class="footer-motto"><span>Built in the Midwest.</span> <span>Ship it with AI.</span></p>
+      <p>Jake Kennedy · Columbus, Indiana · in person around Bartholomew County or online</p>
+    </div>
+    <nav aria-label="Services"><p class="footer-h">Services</p><a href="/services/websites/">Websites and online stores</a><a href="/services/small-business-erp/">Small business ERP</a><a href="/services/marketing/">Marketing</a><a href="/services/custom-tools/">Custom tools and automation</a><a href="/services/ongoing-care/">Ongoing care</a><a href="/services/consulting/">One-on-one consulting</a></nav>
+    <nav aria-label="Learn"><p class="footer-h">Learn</p><a href="/tutorials/">Tutorials</a><a href="/demos/">Demos</a><a href="/workshops/">Workshops and talks</a><a href="/work/">My work</a><a href="/how-i-work/">How I work</a></nav>
+    <div><p class="footer-h">Start</p><a class="footer-cta" href="/free-prototype/">Free consultation and prototype</a><a href="/?session=consulting#book">Send a note</a></div>
+  </div>
+  <div class="wrap footer-family">
+    <p class="footer-h">My live work, open to visit</p>
+    <p><a href="https://heartofcolumbus.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Heart of Columbus</a>, the Columbus directory · <a href="https://crossroadsweddingco.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Crossroads Wedding &amp; Event Co.</a>, booking software in use · <a href="https://kawaiikatz.heartofcolumbus.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Kawaii Katz</a>, Ada’s storefront · <a href="https://legalleafmarket.shop/?utm_source=shipitwithai&amp;utm_medium=referral&amp;utm_campaign=family">Legal Leaf Cafe &amp; Market</a> (21+), catalog and launch site</p>
+    <p class="footer-tie">These are my own businesses and my family’s. <a href="/work/">How each one was built</a></p>
+  </div>
+</footer>
+</body>
+</html>

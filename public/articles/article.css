@@ -1,0 +1,6 @@
+.static-article { max-width: 860px; }
+.article-prose p, .article-prose ul, .article-prose blockquote { margin: 0 0 1.15rem; }
+.article-prose h3 { margin: 1.75rem 0 .6rem; }
+.article-prose li { margin-bottom: .45rem; }
+.article-prose a { color: var(--rust); text-decoration: underline; }
+.article-prose blockquote { border-left: 4px solid var(--rust); background: var(--paper-2); padding: 1rem; }
