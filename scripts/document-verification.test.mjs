@@ -99,10 +99,14 @@ test('emits a verification envelope and validates its source hash', () => {
     periodStart: '2026-11-01',
     periodEnd: '2026-11-30',
   }, {
+    documentId: 'statement_override',
+    sha256: 'b'.repeat(64),
     openingBalanceCents: 10000,
     endingBalanceCents: 12500,
     transactions: [{ amountCents: 2500, type: 'credit' }],
   });
+  assert.equal(envelope.documentId, 'doc_test');
+  assert.equal(envelope.sha256, 'a'.repeat(64));
   assert.equal(envelope.tieOutStatus, 'PASSED');
   assert.equal(envelope.computedEndingCents, 12500);
   assert.throws(() => createVerificationEnvelope(

@@ -170,8 +170,8 @@ export function createVerificationEnvelope(document, statement) {
   }
   const reconciliation = reconcileStatement(statement);
   return {
-    ...document,
     ...statement,
+    ...document,
     ...reconciliation,
   };
 }
