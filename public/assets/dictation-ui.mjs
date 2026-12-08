@@ -687,7 +687,8 @@ export function initDictation(root, environment = globalThis) {
       return;
     }
   });
-  form?.addEventListener('submit', () => {
+  form?.addEventListener('submit', event => {
+    if (event.defaultPrevented) return;
     for (const sessionId of attachedSessionIds) saveSubmittedSession(sessionId);
     try {
       sessionStorage.setItem(SUBMISSION_PENDING_KEY, '1');
