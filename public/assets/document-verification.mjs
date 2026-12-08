@@ -169,9 +169,12 @@ export function createVerificationEnvelope(document, statement) {
     throw new TypeError('document.sha256 must be a 64-character SHA-256 hex digest.');
   }
   const reconciliation = reconcileStatement(statement);
-  return {
+  const envelope = {
     ...statement,
-    ...document,
     ...reconciliation,
   };
+  for (const field of ['documentId', 'sha256', 'documentType', 'periodStart', 'periodEnd']) {
+    if (document[field] !== undefined) envelope[field] = document[field];
+  }
+  return envelope;
 }
