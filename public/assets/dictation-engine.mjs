@@ -206,6 +206,7 @@ export class DictationEngine {
     this.session = undefined;
     this.chunkIndex = 0;
     this.pendingWrites = Promise.resolve();
+    this.recoveryPromise = undefined;
     this.writeError = undefined;
     this.failureHandling = false;
     this.rawTranscript = '';
@@ -233,6 +234,7 @@ export class DictationEngine {
     this.failureHandling = false;
     this.rawTranscript = '';
     this.chunkIndex = 0;
+    this.recoveryPromise = undefined;
     this.accumulatedDuration = 0;
     this.session = {
       sessionId: createSessionId(this.environment.crypto),
@@ -489,25 +491,29 @@ export class DictationEngine {
   }
 
   async abandonForRecovery() {
-    this.isUserActive = false;
-    this.stopRecognition();
-    this.clearTimer();
-    if (!this.session) return;
-    const duration = this.durationMs;
-    this.accumulatedDuration = duration;
-    this.activeSince = undefined;
-    try {
-      if (this.recorder?.state !== 'inactive') {
-        const recorder = this.recorder;
-        const stopped = new Promise(resolve => recorder.addEventListener('stop', resolve, { once: true }));
-        recorder.stop();
-        await stopped;
+    if (this.recoveryPromise) return this.recoveryPromise;
+    this.recoveryPromise = (async () => {
+      this.isUserActive = false;
+      this.stopRecognition();
+      this.clearTimer();
+      if (!this.session) return;
+      const duration = this.durationMs;
+      this.accumulatedDuration = duration;
+      this.activeSince = undefined;
+      try {
+        if (this.recorder?.state !== 'inactive') {
+          const recorder = this.recorder;
+          const stopped = new Promise(resolve => recorder.addEventListener('stop', resolve, { once: true }));
+          recorder.stop();
+          await stopped;
+        }
+        await this.pendingWrites;
+        await this.saveMetadata('recoverable', duration);
+      } finally {
+        this.stopTracks();
       }
-      await this.pendingWrites;
-      await this.saveMetadata('recoverable', duration);
-    } finally {
-      this.stopTracks();
-    }
+    })();
+    return this.recoveryPromise;
   }
 
   stopTracks() {

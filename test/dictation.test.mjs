@@ -139,7 +139,7 @@ test('recording persists 10-second chunks and keeps the selected audio codec', a
 test('abandoning for recovery stops first and awaits the final chunk write', async () => {
   const { engine } = makeEngine();
   await engine.start({ mode: 'project-brief' });
-  await engine.abandonForRecovery();
+  await Promise.all([engine.abandonForRecovery(), engine.abandonForRecovery()]);
   const chunks = await engine.store.getChunks(engine.session.sessionId);
   assert.equal(chunks.length, 1);
   assert.equal(await chunks[0].blob.text(), 'final');
