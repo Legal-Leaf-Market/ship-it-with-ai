@@ -68,6 +68,14 @@ for (const f of pages) {
   const text = visibleText(html);
   if (/[–—]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
   if (/\s-\s/.test(text)) fail(rel, 'spaced hyphen in visible text');
+  const familyFooter = html.match(/<div class="wrap footer-family">([\s\S]*?)<\/div>/)?.[1];
+  if (familyFooter) {
+    const externalFooterLinks = [...familyFooter.matchAll(/href="https:\/\/([^/?"#]+)/g)].map(m => m[1]);
+    if (externalFooterLinks.length !== 3) fail(rel, `family footer has ${externalFooterLinks.length} external project links, expected 3`);
+    for (const domain of ['heartofcolumbus.shop', 'kawaiikatz.heartofcolumbus.shop', 'legalleafmarket.shop']) {
+      if (!familyFooter.includes(domain)) fail(rel, `family footer is missing ${domain}`);
+    }
+  }
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) fail(rel, `broken link ${m[1]}`);
 }
 
