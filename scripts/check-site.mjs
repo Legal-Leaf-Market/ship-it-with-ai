@@ -2,6 +2,7 @@
 // Not a build step. Netlify still publishes public/ as it is.
 import fs from 'node:fs';
 import path from 'node:path';
+import { APPROVED_FAMILY_HOSTS, familyHostsFromFooter } from './footer-links.mjs';
 
 const PUB = new URL('../public/', import.meta.url).pathname;
 const ORIGIN = 'https://shipitwithai.heartofcolumbus.shop';
@@ -69,6 +70,15 @@ for (const f of pages) {
   if (/[–—]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
   if (/\s-\s/.test(text)) fail(rel, 'spaced hyphen in visible text');
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) fail(rel, `broken link ${m[1]}`);
+  const footer = html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+  if (footer) {
+    const family = footer.match(/<div class="wrap footer-family">[\s\S]*?<\/div>/)?.[0];
+    if (!family) fail(rel, 'footer-family row missing');
+    else {
+      const hosts = familyHostsFromFooter(family);
+      if (hosts.join('|') !== APPROVED_FAMILY_HOSTS.join('|')) fail(rel, 'footer-family links do not match the approved list');
+    }
+  }
 }
 
 // The booking form keeps its name and fields (repo rule 3).
