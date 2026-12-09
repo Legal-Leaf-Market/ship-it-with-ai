@@ -2,10 +2,10 @@
 // Not a build step. Netlify still publishes public/ as it is.
 import fs from 'node:fs';
 import path from 'node:path';
+import { APPROVED_FAMILY_HOSTS, familyHostsFromFooter } from './footer-links.mjs';
 
 const PUB = new URL('../public/', import.meta.url).pathname;
 const ORIGIN = 'https://shipitwithai.heartofcolumbus.shop';
-const FAMILY_HOSTS = ['heartofcolumbus.shop', 'kawaiikatz.heartofcolumbus.shop', 'legalleafmarket.shop'];
 const errors = [];
 const fail = (f, m) => errors.push(`${f}: ${m}`);
 
@@ -75,8 +75,8 @@ for (const f of pages) {
     const family = footer.match(/<div class="wrap footer-family">[\s\S]*?<\/div>/)?.[0];
     if (!family) fail(rel, 'footer-family row missing');
     else {
-      const hosts = [...family.matchAll(/<a href="https:\/\/([^/]+)/g)].map(match => match[1]);
-      if (hosts.join('|') !== FAMILY_HOSTS.join('|')) fail(rel, 'footer-family links do not match the approved list');
+      const hosts = familyHostsFromFooter(family);
+      if (hosts.join('|') !== APPROVED_FAMILY_HOSTS.join('|')) fail(rel, 'footer-family links do not match the approved list');
     }
   }
 }
