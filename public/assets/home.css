@@ -373,7 +373,7 @@
 .book-alt { margin-top: 16px; color: var(--mist); font-size: .95rem; }
 .book-alt a { color: var(--orange); font-weight: 600; text-underline-offset: .2em; }
 
-/* Live books demo: a sketch of what the Crossroads Books demo shows, and the call request */
+/* Running demo sketches and call request */
 .books-demo {
   padding-block: clamp(52px, 8vw, 104px);
   background: linear-gradient(#141c250a 1px, transparent 1px) 0 0 / 100% 30px, var(--paper);

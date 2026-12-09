@@ -75,6 +75,5 @@ consulting) and is the strongest proof on the site.
 
 ## Next pages worth writing
 
-- One case study each for Crossroads booking software and the Legal Leaf catalog, once there
-  are screenshots and facts to show.
+- A walkthrough of the running demo, using only fictional, generic records.
 - A tutorial per common question from real inquiries. Inquiries are the best keyword research.

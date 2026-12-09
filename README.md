@@ -6,7 +6,7 @@ Jake Kennedy's site for websites, booking tools and accounting workflows for sma
 
 - Live: Netlify, deployed automatically from `main`
 - Site files: `public/`
-- Booking requests: Netlify dashboard > Forms > `booking` (live books demo call requests land there too, with "Live books demo call" in "What do you need?")
+- Booking requests: Netlify dashboard > Forms > `booking` (running demo call requests land there too, with "Running demo call" in "What do you need?")
 - Rules for editing, including where the motto lives: see `CLAUDE.md`
 
 The editorial library lives in `public/articles/index.html`. After editing its
