@@ -1,0 +1,387 @@
+<title>Lead Playbook | Ship It With AI</title>
+<meta name="description" content="Private lead research, qualification, and outreach playbook.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Karla:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#f7f2e8;--panel:#fffdf8;--sunk:#efe7d6;--fg:#2b2622;--muted:#6f655b;--line:#e1d6c2;
+  --accent:#b8583a;--accent-soft:#f6e3da;--ok:#3f7a52;--ok-soft:#e1efe4;--warn:#9a6a12;--warn-soft:#f6ecd5;--no:#8a8079;
+  --display:"Spectral",Georgia,serif;--body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--panel:#262220;--sunk:#191614;--fg:#efe7da;--muted:#a99d90;--line:#3a3430;--accent:#e08a6b;--accent-soft:#3a2720;--ok:#7cc497;--ok-soft:#1f3326;--warn:#e0b45c;--warn-soft:#3a2f18;--no:#8f857c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a17;--panel:#262220;--sunk:#191614;--fg:#efe7da;--muted:#a99d90;--line:#3a3430;--accent:#e08a6b;--accent-soft:#3a2720;--ok:#7cc497;--ok-soft:#1f3326;--warn:#e0b45c;--warn-soft:#3a2f18;--no:#8f857c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{font:600 32px/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:600 22px/1.2 var(--display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:65ch}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip b{color:var(--fg)}
+.scripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.script{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.script h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.script p{margin:0;white-space:pre-wrap}
+.btn{font:inherit;font-size:13px;padding:4px 11px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;justify-self:start}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:2;border-bottom:1px solid var(--line)}
+@media(max-width:720px){.bar{position:static}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+select,input,textarea{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);min-width:0}
+input[type=search]{width:14rem;max-width:100%}
+.note-sync{font-size:12px;color:var(--muted)}
+.sec{display:grid;gap:10px}
+.sec>header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.sec>header span{color:var(--muted);font-size:13px}
+.leads{display:grid;gap:10px}
+.lead{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:14px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+@media(max-width:720px){.lead{grid-template-columns:minmax(0,1fr)}}
+.lead[data-s="vm"],.lead[data-s="sent"]{border-left-color:var(--warn)}
+.lead[data-s="talked"],.lead[data-s="listed"],.lead[data-s="replied"]{border-left-color:var(--ok)}
+.lead[data-s="booked"]{border-left-color:var(--accent)}
+.lead[data-s="no"],.lead[data-s="skip"]{opacity:.62}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.rank{font:600 13px var(--body);color:var(--accent);font-variant-numeric:tabular-nums}
+.name{font:600 18px/1.25 var(--display)}
+.meta{font-size:13px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:8px 0 0;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+.phone{font-variant-numeric:tabular-nums;font-weight:700;user-select:all}
+.why{margin:8px 0 0}
+.due{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sunk);color:var(--fg);vertical-align:middle}.due.soon{background:#f6e3b4;color:#6b4a00}.due.late{background:#f3c9c2;color:#8a1f12}.due.gone{opacity:.6}
+.stars{margin:6px 0 0;font-size:13px;color:var(--muted)}.stars .sv{color:var(--warn);font-size:16px;letter-spacing:1px}
+.starpick{display:flex;gap:2px}.sp{font-size:22px;line-height:1;padding:2px 4px;border:0;background:none;color:var(--line);cursor:pointer}.sp.on{color:var(--warn)}.sp:focus-visible{outline:2px solid var(--accent)}
+.lscript{margin-top:10px;background:var(--sunk);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.lscript h3{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lscript p{margin:0;white-space:pre-wrap}
+.flag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.flag.warn{background:var(--warn-soft);color:var(--warn)}
+.log{display:grid;gap:8px;align-content:start}
+.log .row{display:flex;flex-wrap:wrap;gap:8px}
+.log textarea{width:100%;min-height:4.2rem;resize:vertical}
+.stamp{font-size:12px;color:var(--muted)}
+.me{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.me input{width:12rem;max-width:100%}
+.empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:10px}
+.callout{background:var(--warn-soft);border-radius:10px;padding:12px 14px;max-width:80ch}
+a{color:var(--accent)}
+.prep{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.prep summary{cursor:pointer;font-weight:600}
+.prep h4{margin:10px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prep ul{margin:0;padding-left:18px}
+.prep li{margin:2px 0}
+.gig{background:var(--panel);border:2px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:12px;margin:14px 0}
+.gig h2{margin:0;font-size:1.2rem}
+.gig .gwhen{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.gig .kv{margin:0}
+.gig h3{margin:4px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gig ul{margin:0;padding-left:1.2rem;display:grid;gap:4px}
+.gig .note{font-size:13px;color:var(--muted);margin:0}
+.goal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px;margin:14px 0}
+.goal .gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.goal h2{margin:0;font-size:1.1rem}
+.goal .gnum{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gbar{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.gbar span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.gform{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.gform .f{flex:1 1 150px;min-width:0}
+.glist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.glist li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.gbar span{transition:none}}
+/* Slicing (2026-11-23): every bar, chip, star, status and town narrows the list. A facet's counts apply every other filter. */
+.bar div.f{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.bar .count{font-size:13px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums;align-self:center;padding-top:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:14px;padding:6px 12px;border:0;background:none;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.tchip{font:inherit;font-size:13px;border:0;cursor:pointer}
+.tchip:hover{background:var(--accent-soft);color:var(--fg)}
+.slice{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px;scroll-margin-top:110px}
+.slice-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.showing{margin:0;font:600 24px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.showing span{font:400 14px var(--body);color:var(--muted)}
+.slice-top .push{margin-left:auto;display:flex;gap:8px}
+.btn:disabled{opacity:.5;cursor:default;border-color:var(--line)}
+.actives,.quick{display:flex;flex-wrap:wrap;gap:6px}
+.actives[hidden]{display:none}
+.pill{font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{border-color:var(--fg)}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pill.x{background:var(--accent-soft);border-color:transparent}
+.pill.x::after{content:"\00d7";font-size:16px;line-height:1;color:var(--muted)}
+.facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 20px}
+.facets[hidden]{display:none}
+.facet{display:grid;gap:1px;align-content:start;min-width:0}
+.facet h3{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fv{font:inherit;font-size:13px;display:grid;grid-template-columns:minmax(0,9.5rem) minmax(20px,1fr) 2.4em;gap:8px;align-items:center;padding:4px 6px;border:1px solid transparent;border-radius:6px;background:none;color:var(--fg);cursor:pointer;text-align:left;min-height:32px}
+.fv:hover{border-color:var(--line);background:var(--bg)}
+.fv[aria-pressed="true"]{background:var(--accent-soft);font-weight:700}
+.fv:disabled{cursor:default;color:var(--muted);opacity:.5}
+.fv:disabled:hover{border-color:transparent;background:none}
+.fv .fl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px;min-width:0}
+.fv .fb{height:8px;border-radius:0 4px 4px 0;overflow:hidden}
+.fv .fb i{display:block;height:100%;min-width:0;background:var(--accent);opacity:.7;border-radius:0 4px 4px 0}
+.facet.on .fv:not([aria-pressed="true"]) .fb i{opacity:.25}
+.fv[aria-pressed="true"] .fb i{opacity:1}
+.fv .fn{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fv[aria-pressed="true"] .fn{color:var(--fg)}
+.stx{color:var(--warn);letter-spacing:1px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none;display:inline-block}
+.dot[data-s="sent"],.dot[data-s="vm"]{background:var(--warn)}
+.dot[data-s="talked"],.dot[data-s="listed"],.dot[data-s="replied"]{background:var(--ok)}
+.dot[data-s="booked"]{background:var(--accent)}
+.dot[data-s="no"],.dot[data-s="skip"]{background:var(--no)}
+.lk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--line)}
+.lk:hover{text-decoration-color:currentColor;color:var(--accent)}
+.kindtag{font-weight:700;color:var(--accent)}
+.stars .sv.lk{text-decoration:none}
+.grp{display:grid;gap:8px}
+.sub2{margin:6px 0 0;font:600 15px var(--body);display:flex;gap:8px;align-items:center}
+.sub2 span{color:var(--muted);font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));grid-auto-flow:row dense;gap:12px}
+.tiles>.lead{grid-column:1/-1}
+.tile{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start;min-width:0;transition:box-shadow .15s,transform .15s}
+.tile:hover{box-shadow:0 6px 18px rgba(0,0,0,.13);transform:translateY(-1px)}
+.tile:has(.topen:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.tile[data-s="no"],.tile[data-s="skip"]{opacity:.62}
+.t1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t1 .sv{color:var(--warn);font-size:16px;letter-spacing:1px;text-decoration:none}
+.spill{font:inherit;font-size:12px;padding:2px 9px;border:0;border-radius:999px;background:var(--sunk);color:var(--fg);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.spill:hover{background:var(--accent-soft)}
+.tile h3{margin:0;font:600 17px/1.25 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topen{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.topen:focus-visible{outline:none}
+.topen::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tile .lk,.tile .spill,.tile .phone{position:relative;z-index:1}
+.tile .meta{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .due{margin:0;justify-self:start}
+.tile .flag{justify-self:start}
+.tile .rank{margin:0}
+.treach{font-size:14px;margin:2px 0 0;overflow-wrap:anywhere}
+.tlog{font-size:12px;color:var(--muted);margin:0}
+.lead{scroll-margin-top:110px}
+.hoc{margin:8px 0 0;font-size:14px}
+.lead .close{margin-left:auto}
+.empty .btn{margin-left:8px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.lead[data-rating="5"]{border-left-color:var(--accent)}
+.lead[data-rating="4"]{border-left-color:var(--ok)}
+.lead[data-status="contacted"]{border-left-color:var(--warn)}
+.lead[data-status="not-a-fit"]{opacity:.62}
+.prep h3{margin:10px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prep p{margin:4px 0}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Ship It With AI lead playbook</h1>
+    <p class="sub">A $0 self-generated pipeline for vetted accounting migration and workflow-tool opportunities. No paid lead lists, paid intent or enrichment tools, or outsourced agencies. These 11 live lead signals were vetted on December 8, 2026. Verify current details before outreach.</p>
+  </header>
+
+  <div class="tally" id="tally" aria-live="polite"></div>
+
+  <section class="sec" aria-labelledby="plays-title">
+    <header><h2 id="plays-title">Five core $0 plays</h2><span>Repeat weekly. Record the public evidence, not guesses.</span></header>
+    <div class="scripts" id="plays">
+      <article class="script"><h3>1. Public job-board migration mining</h3><p>Weekly Boolean searches on Greenhouse, Lever, Ashby, Built In, Indeed, and LinkedIn Jobs:
+
+"QuickBooks to NetSuite"
+"QuickBooks" "Sage Intacct" "implementation"
+"chart of accounts" "opening balances"
+"Interim Controller" "multi-entity"</p></article>
+      <article class="script"><h3>2. Free front-end stack and seam inspection</h3><p>Use the BuiltWith Chrome extension or Wappalyzer free tier to spot growing operators whose e-commerce, booking, and payment portals do not connect cleanly. Save the public signal and verify it before outreach.</p></article>
+      <article class="script"><h3>3. Midwest and regional growth signals</h3><p>Check state registries such as Indiana INBiz for new multi-LLC filings. Cross-check Google Maps for regional operators with 50+ reviews and 4.5+ stars that may be outgrowing spreadsheets.</p></article>
+      <article class="script"><h3>4. Trojan horse channel partners</h3><p>Build relationships with fractional CFOs, niche CAS practices, and independent ERP migration consultants or staffing desks that need an on-call engineering bench for tie-out scripts, portals, and Chrome overlays.</p></article>
+      <article class="script"><h3>5. Free LinkedIn vetting and self-qualifying intake</h3><p>Vet the decision-maker on LinkedIn at no cost. Pair each verified signal with the matching article below, then invite a reply through the project brief. The brief supports five-minute voice dictation.</p></article>
+    </div>
+  </section>
+
+  <details class="prep">
+    <summary>Chrome research brief: run a free, evidence-backed lead pass</summary>
+    <h3>Objective</h3>
+    <p>Find organizations showing a current accounting-system migration, multi-entity reporting problem, or partner need for implementation engineering. Use public pages and free browser tools only. Do not buy lists, paid intent or enrichment data, or agency research.</p>
+    <h3>Where to look</h3>
+    <ul>
+      <li>Search Greenhouse, Lever, Ashby, Built In, Indeed, and LinkedIn Jobs weekly with the migration Boolean queries in play 1.</li>
+      <li>Inspect public commerce, booking, and payment flows with the BuiltWith Chrome extension or Wappalyzer free tier. Record only visible integrations or handoff friction.</li>
+      <li>Review state business registries, including Indiana INBiz, for recent multi-LLC formation signals. Use Google Maps to verify regional operators with at least 50 reviews and a 4.5+ rating.</li>
+      <li>Use free LinkedIn search to confirm a relevant decision-maker and role. Do not infer a person's email, phone, or private details.</li>
+      <li>For partner research, check public service pages and current role listings for fractional CFOs, CAS firms, migration consultants, and staffing desks.</li>
+    </ul>
+    <h3>Evidence and rating</h3>
+    <ol>
+      <li><b>1 star:</b> weak or indirect signal; no current evidence of a matching need.</li>
+      <li><b>2 stars:</b> plausible fit, but the timing or problem is unconfirmed.</li>
+      <li><b>3 stars:</b> a credible public signal and relevant organization, with a specific gap to verify.</li>
+      <li><b>4 stars:</b> a current, directly relevant signal and a clear likely owner for the problem.</li>
+      <li><b>5 stars:</b> explicit, current evidence of a matching migration or partner need, with a credible target persona and a useful next conversation.</li>
+    </ol>
+    <p>Rate evidence strength, not company size or how attractive an account looks. Cite the original job post or public source, capture the date checked, distinguish verified facts from inference, and re-check that a role is still open before contact.</p>
+    <h3>Return format</h3>
+    <p>Company and location; public signal and source URL; date checked; target persona (role only unless a public source names a contact); 1–5 stars with a one-sentence reason; matching article or demo; one open question; and a short, relevant outreach angle. Do not add personal contact data found through paid or restricted sources.</p>
+  </details>
+
+  <section class="sec" aria-labelledby="call-title">
+    <header><h2 id="call-title">30-second cold call</h2><span>Copy, then personalize the bracketed fields.</span></header>
+    <div class="script">
+      <p id="call-script">Hi [Name], this is Jake Kennedy calling from Columbus, Indiana. I saw [Company] is in the middle of moving off QuickBooks onto [NetSuite / Sage Intacct], and I know how painful the chart-of-accounts cleanup and cutover tie-outs get before the first close. I'm not calling to sell you a giant ERP package; I build lightweight, verifiable workflow tools and Chrome overlays that bridge the messy edge work during a migration. Quick question: what's the biggest manual headache on your plate right now: historical cleanup, multi-entity consolidation, or getting reports from both systems to tie out?</p>
+      <button class="btn" type="button" id="copy-script">Copy script</button>
+    </div>
+  </section>
+
+  <div class="bar" role="search">
+    <label class="f" for="fList">List<select id="fList"><option value="all">All leads</option><option value="direct">Direct operating companies</option><option value="partner">Channel and platform partners</option><option value="rating:5">5-star leads</option><option value="rating:4">4-star leads</option><option value="rating:3">3-star leads</option><option value="rating:2">2-star leads</option><option value="rating:1">1-star leads</option></select></label>
+    <label class="f" for="fSort">Sort<select id="fSort"><option value="stars">Stars, high to low</option><option value="name">Name, A to Z</option></select></label>
+    <label class="f" for="fQ">Search<input type="search" id="fQ" placeholder="Company, signal, persona"></label>
+    <span class="count" id="barCount"></span>
+    <span class="note-sync" id="sync" role="status">Ratings and notes save in this browser only.</span>
+  </div>
+  <div id="lists" class="leads" aria-live="polite"></div>
+  <p class="callout">Outreach destination: <a href="https://shipitwithai.heartofcolumbus.shop/?topic=beyond-quickbooks-headless-gl#project-brief">open the project brief</a>. Use the matching asset on each card to set the article topic. No contact names or direct contact details have been supplied; confirm the public role and current signal before reaching out.</p>
+</div>
+<script>
+(() => {
+  'use strict';
+  const STORE = 'siwai-playbook-v1';
+  const LEADS = [
+    { id: 'almost-family', section: 'direct', name: 'Almost Family, LLC', location: 'Bend, OR', sector: 'Home Health / Medicaid and private-pay billing', stars: 5, signal: 'Hiring a Controller to lead a QBO Online to NetSuite migration, chart-of-accounts redesign, and entity/intercompany setup.', source: 'https://builtin.com/job/controller/11964587', persona: 'CEO / Managing Partner / Incoming Controller', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The current Controller search explicitly names the NetSuite migration and intercompany work.' },
+    { id: 'interexchange', section: 'direct', name: 'InterExchange, Inc.', location: 'New York, NY', sector: '$20M+ revenue 501(c)(3)', stars: 5, signal: 'Hiring a Controller while moving from QuickBooks to NetSuite with NetSuite Professional Services.', source: 'https://builtin.com/job/controller/12023289', persona: 'CFO / Controller', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/accountability-for-ai-cas/', topic: 'accountability-for-ai-cas', reason: 'The active Controller listing directly identifies a QuickBooks-to-NetSuite migration.' },
+    { id: 'dewine-mechanical', section: 'direct', name: 'DeWine Mechanical LLC', location: 'Not specified', sector: 'Mechanical contracting', stars: 5, signal: 'Hiring a Senior Accountant to transition from QuickBooks to Sage Intacct or another modern ERP, with prevailing wage and job-costing needs.', source: 'https://jobs.ashbyhq.com/dewine-mechanical-llc/534d68a4-82b8-4e9d-9f81-019c28630439', persona: 'Owner / Controller / CFO', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The hiring signal names the system transition and job-costing context.' },
+    { id: 'catch-creation', section: 'direct', name: 'Catch Creation', location: 'Global', sector: 'eCommerce', stars: 5, signal: 'Hiring a Controller for cash-to-accrual work, a QBO-to-NetSuite migration, and BDO audit preparation.', source: 'https://builtin.com/job/controller/9019642', persona: 'Founder / VP Finance / Controller', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/browser-extensions-integration-layer/', topic: 'browser-extensions-integration-layer', reason: 'The Controller role identifies both the migration and close/audit workflow.' },
+    { id: 'blueberry-pediatrics', section: 'direct', name: 'Blueberry Pediatrics', location: 'Remote', sector: 'Five legal entities', stars: 4, signal: 'Hiring a Senior Accountant to migrate and reconcile historical accounting data across five legal entities.', source: 'https://builtin.com/job/senior-accountant/9687666', persona: 'Head of Finance / Controller', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The role directly describes historical-data migration and reconciliation across entities.' },
+    { id: 'talon-precision', section: 'direct', name: 'Talon Precision', location: 'West Coast / Santa Clara, CA', sector: 'Precision manufacturing', stars: 4, signal: 'Hiring an ERP Implementation Specialist for QuickBooks, Power BI, and consolidated ERP reporting.', source: 'https://jobs.ashbyhq.com/talonprecision/7b6d5acc-a3a5-4a6e-977b-9309f0412520', persona: 'CFO / Operations Director', asset: 'https://shipitwithai.heartofcolumbus.shop/demos/projection-dashboard/?topic=beyond-quickbooks-headless-gl', topic: 'beyond-quickbooks-headless-gl', reason: 'The current implementation role points to reporting across accounting and ERP systems.' },
+    { id: 'heritage-holding', section: 'direct', name: 'Heritage Holding', location: 'Boston, MA', sector: 'Portfolio / PE-backed', stars: 4, signal: 'Hiring an ERP Implementation Leader, open to fractional work around 20 hours a week, across portfolio companies using NetSuite, Sage, and QuickBooks.', source: 'https://jobs.ashbyhq.com/heritage-holding/fec4b6d5-0892-4526-8489-be3c8edd1f37', persona: 'Operating Partner / Portfolio Finance Lead', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/why-40-percent-agentic-ai-fails/', topic: 'why-40-percent-agentic-ai-fails', reason: 'The fractional role spans multiple portfolio companies and accounting platforms.' },
+    { id: 'kore1', section: 'partner', name: 'KORE1', location: 'Not specified', sector: 'Migration staffing partner', stars: 5, signal: 'Dedicated QuickBooks-to-NetSuite migration staffing desk.', source: 'https://www.kore1.com/quickbooks-to-netsuite-migration-staffing/', persona: 'Staffing desk lead / migration practice owner', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The dedicated migration staffing offer is a direct fit for an on-call engineering bench.' },
+    { id: 'light', section: 'partner', name: 'Light (light.inc)', location: 'Not specified', sector: 'Migration services platform', stars: 4, signal: 'Hiring a Team Lead, Data Migration Services for AI-assisted Xero, QBO, and NetSuite migration and reconciliation.', source: 'https://jobs.ashbyhq.com/light-inc/c930eb67-5dc2-4984-928e-0b829b39b061', persona: 'Data Migration Services team lead', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The hiring signal names migration and reconciliation across several accounting systems.' },
+    { id: 'campfire', section: 'partner', name: 'Campfire', location: 'Not specified', sector: 'Accounting implementation platform', stars: 4, signal: 'Hiring an Accounting Deployment Strategist for NetSuite, SAP, QBO, and Sage migrations.', source: 'https://jobs.ashbyhq.com/campfire/3192ec42-ef69-4820-ac21-8cc3166c93d1', persona: 'Accounting deployment or implementation leader', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/beyond-quickbooks-headless-gl/', topic: 'beyond-quickbooks-headless-gl', reason: 'The deployment role is explicitly focused on multi-platform accounting migrations.' },
+    { id: 'numeric', section: 'partner', name: 'Numeric', location: 'Not specified', sector: 'Financial close platform', stars: 4, signal: 'Hiring an Implementations Associate for NetSuite, QBO, and Xero multi-entity close implementations.', source: 'https://jobs.ashbyhq.com/numeric/51a46a3b-86a7-45ff-b5c5-bbfd9ad4d1de', persona: 'Implementations team lead', asset: 'https://shipitwithai.heartofcolumbus.shop/articles/accountability-for-ai-cas/', topic: 'accountability-for-ai-cas', reason: 'The implementation role combines multi-entity close with several accounting platforms.' }
+  ];
+  const STATUSES = [['new', 'Not contacted'], ['contacted', 'Contacted'], ['replied', 'Replied'], ['meeting', 'Meeting'], ['not-a-fit', 'Not a fit']];
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+  const starsText = number => '★'.repeat(number) + '☆'.repeat(5 - number);
+  const $ = selector => document.querySelector(selector);
+  const state = {};
+  let storageAvailable = true;
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) Object.assign(state, saved);
+    } catch {
+      storageAvailable = false;
+      $('#sync').textContent = 'Saved browser data could not be read. Showing the supplied defaults.';
+    }
+  }
+
+  function persist(id) {
+    if (!storageAvailable) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify(state));
+      $('#sync').textContent = 'Saved in this browser only.';
+    } catch {
+      storageAvailable = false;
+      $('#sync').textContent = 'Browser storage is unavailable. Changes will not persist after this page closes.';
+    }
+  }
+
+  function entry(lead) {
+    return state[lead.id] && typeof state[lead.id] === 'object' ? state[lead.id] : {};
+  }
+
+  function stars(lead) {
+    const saved = Number(entry(lead).rating);
+    return saved >= 1 && saved <= 5 ? saved : lead.stars;
+  }
+
+  function renderTally() {
+    const counts = [5, 4].map(rating => LEADS.filter(lead => stars(lead) === rating).length);
+    $('#tally').innerHTML = `<span class="chip"><b>${LEADS.length}</b> vetted leads</span><span class="chip"><b>${LEADS.filter(lead => lead.section === 'direct').length}</b> operating companies</span><span class="chip"><b>${LEADS.filter(lead => lead.section === 'partner').length}</b> partners</span><span class="chip"><b>${counts[0]}</b> five-star</span><span class="chip"><b>${counts[1]}</b> four-star</span>`;
+  }
+
+  function card(lead) {
+    const saved = entry(lead);
+    const rating = stars(lead);
+    const status = STATUSES.some(([value]) => value === saved.status) ? saved.status : 'new';
+    const statusOptions = STATUSES.map(([value, label]) => `<option value="${value}"${value === status ? ' selected' : ''}>${label}</option>`).join('');
+    const reason = saved.reason || lead.reason;
+    return `<article class="lead" data-id="${lead.id}" data-rating="${rating}" data-status="${status}">
+      <div>
+        <p class="stars"><span class="sv" aria-label="${rating} of 5 stars">${starsText(rating)}</span> <span class="rating-reason">${esc(reason)}</span></p>
+        <div class="top"><span class="rank">${lead.section === 'partner' ? 'CHANNEL PARTNER' : 'DIRECT OPERATOR'}</span><span class="name">${esc(lead.name)}</span><span class="flag">${rating} stars</span></div>
+        <div class="meta">${esc(lead.location)} · ${esc(lead.sector)}</div>
+        <dl class="kv"><dt>Signal</dt><dd>${esc(lead.signal)}</dd><dt>Source</dt><dd><a href="${esc(lead.source)}" target="_blank" rel="noopener noreferrer">Open public listing</a></dd><dt>Target persona</dt><dd>${esc(lead.persona)}</dd><dt>Matching asset</dt><dd><a href="${esc(lead.asset)}" target="_blank" rel="noopener noreferrer">Read matching article or demo</a></dd><dt>Project brief</dt><dd><a href="https://shipitwithai.heartofcolumbus.shop/?topic=${encodeURIComponent(lead.topic)}#project-brief">Start a self-qualifying brief</a></dd></dl>
+      </div>
+      <div class="log">
+        <div class="row"><label class="f" for="status-${lead.id}">Status<select id="status-${lead.id}" data-field="status">${statusOptions}</select></label><label class="f" for="follow-${lead.id}">Follow up<input id="follow-${lead.id}" type="date" data-field="followUp" value="${esc(saved.followUp || '')}"></label></div>
+        <div class="f"><span>Your rating</span><div class="starpick" role="group" aria-label="Rate ${esc(lead.name)}">${[1, 2, 3, 4, 5].map(number => `<button type="button" class="sp${number <= rating ? ' on' : ''}" data-star="${number}" aria-label="${number} star${number === 1 ? '' : 's'}" aria-pressed="${number === rating}">★</button>`).join('')}</div></div>
+        <label class="f" for="reason-${lead.id}">Why this rating<input id="reason-${lead.id}" data-field="reason" maxlength="300" value="${esc(saved.reason || '')}" placeholder="Record the evidence behind the rating"></label>
+        <label class="f" for="note-${lead.id}">Outreach notes<textarea id="note-${lead.id}" data-field="note" maxlength="2000" placeholder="Record what you verified, asked, and agreed next">${esc(saved.note || '')}</textarea></label>
+        <span class="stamp">${saved.updatedAt ? `Updated ${esc(new Date(saved.updatedAt).toLocaleString())}` : 'No outreach logged'}</span>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const section = $('#fList').value;
+    const query = $('#fQ').value.trim().toLowerCase();
+    const sort = $('#fSort').value;
+    const ratingFilter = section.startsWith('rating:') ? Number(section.slice(7)) : null;
+    const rows = LEADS.filter(lead =>
+      (section === 'all' || lead.section === section || (ratingFilter !== null && stars(lead) === ratingFilter)) &&
+      (!query || [lead.name, lead.location, lead.sector, lead.signal, lead.persona].join(' ').toLowerCase().includes(query))
+    );
+    rows.sort(sort === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => stars(b) - stars(a) || a.name.localeCompare(b.name));
+    $('#barCount').textContent = `${rows.length} of ${LEADS.length} leads`;
+    $('#lists').innerHTML = rows.length ? rows.map(card).join('') : '<p class="empty">No leads match these filters.</p>';
+    renderTally();
+  }
+
+  function updateField(target) {
+    const leadCard = target.closest('[data-id]');
+    if (!leadCard || !target.dataset.field) return;
+    const id = leadCard.dataset.id;
+    state[id] = { ...entry(LEADS.find(lead => lead.id === id)), [target.dataset.field]: target.value, updatedAt: new Date().toISOString() };
+    persist(id);
+    const stamp = leadCard.querySelector('.stamp');
+    if (stamp) stamp.textContent = `Updated ${new Date(state[id].updatedAt).toLocaleString()}`;
+    if (target.dataset.field === 'status') leadCard.dataset.status = target.value;
+    if (target.dataset.field === 'reason') {
+      const lead = LEADS.find(item => item.id === id);
+      leadCard.querySelector('.rating-reason').textContent = target.value || lead.reason;
+    }
+  }
+
+  $('#lists').addEventListener('click', event => {
+    const button = event.target.closest('[data-star]');
+    if (!button) return;
+    const leadCard = button.closest('[data-id]');
+    const lead = LEADS.find(item => item.id === leadCard.dataset.id);
+    state[lead.id] = { ...entry(lead), rating: Number(button.dataset.star), updatedAt: new Date().toISOString() };
+    persist(lead.id);
+    render();
+  });
+  $('#lists').addEventListener('input', event => updateField(event.target));
+  $('#lists').addEventListener('change', event => updateField(event.target));
+  $('#fList').addEventListener('change', render);
+  $('#fSort').addEventListener('change', render);
+  $('#fQ').addEventListener('input', render);
+  $('#copy-script').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#call-script').textContent);
+      $('#sync').textContent = 'Cold call script copied.';
+    } catch {
+      $('#sync').textContent = 'Could not copy automatically. Select and copy the script text.';
+    }
+  });
+  loadState();
+  render();
+})();
+</script>

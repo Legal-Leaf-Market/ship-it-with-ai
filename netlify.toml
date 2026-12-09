@@ -4,6 +4,12 @@
   publish = "public"
   functions = "netlify/functions"
 
+[[redirects]]
+  from = "/admin/:key/playbook"
+  to = "/.netlify/functions/playbook?key=:key"
+  status = 200
+  force = true
+
 # One address for search engines: the Netlify subdomain forwards to the custom
 # domain. Deploy Previews use their own deploy-preview-N-- hosts and are untouched.
 [[redirects]]
