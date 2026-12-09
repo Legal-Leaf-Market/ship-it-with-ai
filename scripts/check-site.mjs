@@ -5,6 +5,7 @@ import path from 'node:path';
 
 const PUB = new URL('../public/', import.meta.url).pathname;
 const ORIGIN = 'https://shipitwithai.heartofcolumbus.shop';
+const FAMILY_HOSTS = ['heartofcolumbus.shop', 'kawaiikatz.heartofcolumbus.shop', 'legalleafmarket.shop'];
 const errors = [];
 const fail = (f, m) => errors.push(`${f}: ${m}`);
 
@@ -69,6 +70,15 @@ for (const f of pages) {
   if (/[–—]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
   if (/\s-\s/.test(text)) fail(rel, 'spaced hyphen in visible text');
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) fail(rel, `broken link ${m[1]}`);
+  const footer = html.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+  if (footer) {
+    const family = footer.match(/<div class="wrap footer-family">[\s\S]*?<\/div>/)?.[0];
+    if (!family) fail(rel, 'footer-family row missing');
+    else {
+      const hosts = [...family.matchAll(/<a href="https:\/\/([^/]+)/g)].map(match => match[1]);
+      if (hosts.join('|') !== FAMILY_HOSTS.join('|')) fail(rel, 'footer-family links do not match the approved list');
+    }
+  }
 }
 
 // The booking form keeps its name and fields (repo rule 3).
