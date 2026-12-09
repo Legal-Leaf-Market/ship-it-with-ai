@@ -66,7 +66,7 @@ for (const f of pages) {
   }
   // Visible text: no em dash or en dash (repo rule 2).
   const text = visibleText(html);
-  if (/[–—]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
+  if (/[\u2013\u2014]|&mdash;|&ndash;/.test(text)) fail(rel, 'long dash in visible text');
   if (/\s-\s/.test(text)) fail(rel, 'spaced hyphen in visible text');
   for (const m of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) if (!exists(m[1])) fail(rel, `broken link ${m[1]}`);
 }

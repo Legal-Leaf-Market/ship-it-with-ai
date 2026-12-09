@@ -2,10 +2,9 @@ export const MAX_DICTATION_DURATION_MS = 15 * 60 * 1000;
 export const MAX_AUDIO_BYTES = 7_000_000;
 
 export const DOMAIN_VOCABULARY = [
-  'Ship It With AI', 'ChaosGrid', 'BookWing', '#321', 'KnowLedger',
+  'Ship It With AI', 'KnowLedger',
   'Addepar', 'IBOR', 'ABOR', 'Sage Intacct', 'QuickBooks Online', 'QBO',
-  'Xero', 'Neon Postgres', 'RLS', 'MCP', 'BPM', 'Bill Rouse', 'Ryan Kerry',
-  'Columbus Indiana',
+  'Xero', 'Neon Postgres', 'RLS', 'MCP', 'BPM',
 ];
 
 const SESSION_STORE = 'dictation_sessions';
@@ -14,8 +13,6 @@ const DB_VERSION = 1;
 const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
 const REPLACEMENTS = [
   [/\bship\s+it\s+with\s+a\s+i\b/gi, 'Ship It With AI'],
-  [/\bchaos\s*grid\b/gi, 'ChaosGrid'],
-  [/\bbook\s*wing\b/gi, 'BookWing'],
   [/\bknow\s*ledger\b/gi, 'KnowLedger'],
   [/\bquick\s*books(?:\s+online)?\b/gi, match => /online/i.test(match) ? 'QuickBooks Online' : 'QuickBooks'],
   [/\bq\s*b\s*o\b/gi, 'QBO'],
@@ -23,23 +20,16 @@ const REPLACEMENTS = [
   [/\beye\s*bor(?:e)?\b/gi, 'IBOR'],
   [/\ba\s*bor\b/gi, 'ABOR'],
   [/\bneon\s+post\s*gres\b/gi, 'Neon Postgres'],
-  [/\bbill\s+rouse\b/gi, 'Bill Rouse'],
-  [/\bryan\s+kerry\b/gi, 'Ryan Kerry'],
-  [/\bcolumbus\s+indiana\b/gi, 'Columbus Indiana'],
 ];
 
-export function normalizeDomainTerms(text, { githubContext = false } = {}) {
+export function normalizeDomainTerms(text) {
   let result = String(text ?? '');
   for (const [pattern, replacement] of REPLACEMENTS) result = result.replace(pattern, replacement);
-  result = result.replace(/\b(?:issue|pull request|PR|hashtag|number sign)\s*(?:3\/21|321)\b/gi, '#321');
-  if (githubContext || /\b(?:github|copilot|pull request|issue|repo(?:sitory)?)\b/i.test(result)) {
-    result = result.replace(/\b3\/21\b/g, '#321');
-  }
   return result;
 }
 
-export function cleanTranscript(text, { githubContext = false } = {}) {
-  return normalizeDomainTerms(text, { githubContext })
+export function cleanTranscript(text) {
+  return normalizeDomainTerms(text)
     .replace(/\b(?:um+|uh+)\b[,.]?\s*/gi, '')
     .replace(/\byou know\b[,.]?\s*/gi, '')
     .replace(/[ \t]{2,}/g, ' ')

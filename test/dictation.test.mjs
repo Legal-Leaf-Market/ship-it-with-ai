@@ -23,20 +23,20 @@ test('AI payloads encode withdrawn consent as false', () => {
   assert.equal(buildDictationPayload({ action: 'transcribe' }, true, 'token').consent, true);
 });
 
-test('domain spelling normalization avoids changing bare dates outside GitHub context', () => {
+test('domain spelling normalization preserves date-like values', () => {
   assert.equal(
-    normalizeDomainTerms('Issue 3/21 is about Chaos Grid and Book Wing.'),
-    '#321 is about ChaosGrid and BookWing.',
+    normalizeDomainTerms('Quick Books Online supports an eye bore workflow.'),
+    'QuickBooks Online supports an IBOR workflow.',
   );
   assert.equal(normalizeDomainTerms('The invoice is due 3/21.'), 'The invoice is due 3/21.');
-  assert.equal(normalizeDomainTerms('Review 3/21 after the Copilot update.'), 'Review #321 after the Copilot update.');
+  assert.equal(normalizeDomainTerms('Review 3/21 after the Copilot update.'), 'Review 3/21 after the Copilot update.');
   assert.equal(normalizeDomainTerms('Eye bore, Q B O, and Ship It With A I.'), 'IBOR, QBO, and Ship It With AI.');
 });
 
 test('Clean Mode removes fillers but keeps Raw Verbatim available', () => {
-  const raw = 'Um, we use Quick Books Online, uh, and you know Chaos Grid.';
+  const raw = 'Um, we use Quick Books Online, uh, and you know Sage In Tact.';
   assert.equal(raw.includes('Um'), true);
-  assert.equal(cleanTranscript(raw), 'we use QuickBooks Online, and ChaosGrid.');
+  assert.equal(cleanTranscript(raw), 'we use QuickBooks Online, and Sage Intacct.');
 });
 
 test('dictation duration formats 4 minutes and 12 seconds for recovery prompts', () => {
