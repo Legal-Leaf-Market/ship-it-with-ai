@@ -15,12 +15,12 @@ Standard `webkitSpeechRecognition` implementations break in three predictable wa
 
 ## 2. Target Architecture: Dual-Rail Hybrid Capture
 
-### Rail A: Instant Live Captioning (Low-Latency UX)
+### Rail A — Instant Live Captioning (Low-Latency UX)
 - Use `SpeechRecognition` / `webkitSpeechRecognition` with `continuous = true`, `interimResults = true`, `maxAlternatives = 3`.
-- **Auto-Restart Watchdog:** Track `isUserActive` state separately from `recognition.onend`. If `onend` fires while `isUserActive === true` (Chrome timeout or silence), automatically restart with exponential backoff (`150ms -> 300ms -> 600ms`) and emit a non-blocking status pill (`Reconnecting mic...`), never silently stop recording.
+- **Auto-Restart Watchdog:** Track `isUserActive` state separately from `recognition.onend`. If `onend` fires while `isUserActive === true` (Chrome timeout or silence), automatically restart with exponential backoff (`150ms -> 300ms -> 600ms`) and emit a non-blocking status pill (`Reconnecting mic...`)—never silently stop recording.
 - **Non-Destructive Cursor Insertion:** Maintain `committedText` + `interimSpan`. Insert committed chunks at the user's current `selectionStart`/`selectionEnd` or append cleanly without clobbering manual keyboard edits.
 
-### Rail B: Lossless Audio Backup & High-Accuracy Batch Transcription
+### Rail B — Lossless Audio Backup & High-Accuracy Batch Transcription
 - Simultaneously run `MediaRecorder` on the same `MediaStream`:
   - Codec priority: `audio/webm;codecs=opus` -> `audio/webm` -> `audio/mp4` (iOS Safari fallback).
   - Slice chunks every **10 seconds** (`mediaRecorder.start(10000)`) and persist blobs immediately to **IndexedDB** (`dictation_sessions` store) keyed by `sessionId` + `chunkIndex`.

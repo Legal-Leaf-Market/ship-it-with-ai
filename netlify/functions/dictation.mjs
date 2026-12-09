@@ -233,7 +233,7 @@ export default async function handler(request, context) {
         schema,
       );
       if (mode === 'copilot-task') {
-        if (output.includes('\u2014')) return json({ error: 'The task formatter returned an em dash. Please try again.' }, 502);
+        if (output.includes('—')) return json({ error: 'The task formatter returned an em dash. Please try again.' }, 502);
         return json({ output });
       }
       let parsed;
