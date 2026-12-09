@@ -31,6 +31,7 @@ Plain HTML, no build step. Netlify publishes the `public/` folder on every push 
 - `docs/seo-audit.md`: the audit, page plan and open decisions for Jake.
 - `public/favicon.svg`: coral dot on ink.
 - `public/images/workbench.webp`: compressed hero photograph.
+- `content/playbook/ship-playbook.html`: the internal lead playbook (1 to 5 star ratings, status, follow-ups, scripts, filters). After editing it run `node scripts/build-playbook.mjs`, which embeds it in `netlify/edge-functions/lib/playbook-html.js`. `netlify/edge-functions/admin-playbook.js` serves it at `/admin/<ADMIN_DASH_KEY>/playbook` and answers 404 for a wrong key or when `ADMIN_DASH_KEY` (16+ characters, Netlify environment variable) is unset. It is never in `public/`, so it is not a static file. Notes save in the browser only. `docs/CHROME_RESEARCH_BRIEF.md` is the brief for Claude in Chrome research.
 - `netlify.toml`: tells Netlify to publish `public/`.
 
 ## Rules
