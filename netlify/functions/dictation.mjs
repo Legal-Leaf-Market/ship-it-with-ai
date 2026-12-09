@@ -5,10 +5,9 @@ const MAX_TRANSCRIPT_LENGTH = 50_000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 20;
 const VOCABULARY = [
-  'Ship It With AI', 'ChaosGrid', 'BookWing', '#321', 'KnowLedger',
+  'Ship It With AI', 'KnowLedger',
   'Addepar', 'IBOR', 'ABOR', 'Sage Intacct', 'QuickBooks Online', 'QBO',
-  'Xero', 'Neon Postgres', 'RLS', 'MCP', 'BPM', 'Bill Rouse', 'Ryan Kerry',
-  'Columbus Indiana',
+  'Xero', 'Neon Postgres', 'RLS', 'MCP', 'BPM',
 ];
 const rateCounts = new Map();
 

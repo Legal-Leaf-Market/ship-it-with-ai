@@ -415,9 +415,7 @@ export function initDictation(root, environment = globalThis) {
     onStatus: showStatus,
     onFinalTranscript(text) {
       try {
-        const insertion = insertAtSelection(target, normalizeDomainTerms(text, {
-          githubContext: root.dataset.context === 'copilot' || modePicker?.value === 'copilot-task',
-        }));
+        const insertion = insertAtSelection(target, normalizeDomainTerms(text));
         markers.push({ ...insertion, modified: false });
         previousValue = target.value;
         updateTranscriptOutput();

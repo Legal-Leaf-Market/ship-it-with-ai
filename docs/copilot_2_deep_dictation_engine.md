@@ -9,7 +9,7 @@
 Standard `webkitSpeechRecognition` implementations break in three predictable ways during real founder/CPA discovery:
 1. **The 60-Second Silent Cutoff:** Chrome/ChromeOS drops `SpeechRecognition` on brief pauses or network blips, losing mid-sentence thoughts.
 2. **Overwrite & Cursor Clobbering:** Interim transcripts overwrite manual edits if the user types while speaking.
-3. **Domain Homophone Corruption:** Financial, engineering, and repo terms get mangled (e.g., `#321` becomes `"3/21"`, `ChaosGrid` becomes `"chaos grid"`, `IBOR` becomes `"eye bore"`, `BookWing` becomes `"book wing"`).
+3. **Domain Homophone Corruption:** Financial and engineering terms get mangled (e.g., `IBOR` becomes `"eye bore"` and `QuickBooks` becomes `"quick books"`).
 
 ---
 
@@ -26,7 +26,7 @@ Standard `webkitSpeechRecognition` implementations break in three predictable wa
   - Slice chunks every **10 seconds** (`mediaRecorder.start(10000)`) and persist blobs immediately to **IndexedDB** (`dictation_sessions` store) keyed by `sessionId` + `chunkIndex`.
   - Why IndexedDB: If the Chromebook sleeps, tabs crash, or Wi-Fi drops, zero audio is lost. On reload, prompt `"Recover unsaved 4m 12s voice session?"`.
 - On **Finish & Polish** (or for segments where Rail A confidence < threshold), send the audio blob (or chunked segments) to the server/Netlify function for high-accuracy transcription (Whisper / Gemini Audio) with a **custom domain vocabulary prompt**:
-  - Vocabulary list: `Ship It With AI, ChaosGrid, BookWing, #321, KnowLedger, Addepar, IBOR, ABOR, Sage Intacct, QuickBooks Online, QBO, Xero, Neon Postgres, RLS, MCP, BPM, Bill Rouse, Ryan Kerry, Columbus Indiana`.
+  - Vocabulary list: `Ship It With AI, KnowLedger, Addepar, IBOR, ABOR, Sage Intacct, QuickBooks Online, QBO, Xero, Neon Postgres, RLS, MCP, BPM`.
 
 ---
 
@@ -41,13 +41,13 @@ Standard `webkitSpeechRecognition` implementations break in three predictable wa
 ## 4. Post-Dictation Structuring Pipeline (Raw Ramble -> Actionable Output)
 After capture, run a deterministic cleanup + structured extraction pass:
 1. **Deterministic Regex/Dictionary Pass (Zero Latency):**
-   - Normalize `"issue 3/21"` / `"hashtag 321"` / `"3/21"` (when in GitHub/Copilot context) -> `#321`
-   - Normalize `"chaos grid"` -> `ChaosGrid`, `"book wing"` -> `BookWing`, `"ship it with a i"` -> `Ship It With AI`
+   - Normalize `"eye bore"` -> `IBOR`, `"quick books"` -> `QuickBooks`, and `"ship it with a i"` -> `Ship It With AI`.
+   - Preserve dates as spoken rather than inferring issue numbers from date-like values.
    - Strip filler loops (`"um"`, `"uh"`, `"you know"`) only in **Clean Mode**, while keeping **Raw Verbatim** in a toggleable tab so nothing is ever lost.
 2. **Structured Extraction Modes (Selectable):**
    - **Project Brief Mode** (for `ship-it-with-ai`): Outputs `{ problemStatement, currentTools, entitiesCount, painPoints[], desiredOutcome, urgency, followUpQuestions[] }`.
    - **Accounting Discovery Mode** (PR #12): Outputs `{ entities[], chartOfAccountsGaps[], bankAndBrokerageFeeds[], closeBottlenecks[], estimatedMonthlyHours }`.
-   - **#321 / Copilot Task Mode**: Outputs crisp, em-dash-free action bullets ready to paste into GitHub.
+   - **Copilot Task Mode**: Outputs crisp, em-dash-free action bullets ready to paste into GitHub.
 
 ---
 
