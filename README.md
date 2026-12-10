@@ -8,6 +8,7 @@ Jake Kennedy's site for websites, booking tools and accounting workflows for sma
 - Site files: `public/`
 - Booking requests: Netlify dashboard > Forms > `booking` (live books demo call requests land there too, with "Live books demo call" in "What do you need?")
 - Rules for editing, including where the motto lives: see `CLAUDE.md`
+- The internal sample playbook is gated at `/admin/<key>/playbook`; its source is outside `public/` and contains synthetic examples only.
 
 The editorial library lives in `public/articles/index.html`. After editing its
 embedded article data, run `node scripts/build-article-previews.mjs` to
